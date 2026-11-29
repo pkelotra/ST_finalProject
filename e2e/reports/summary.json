@@ -1,0 +1,921 @@
+{
+  "generatedAt": "2026-11-29T12:32:11.323Z",
+  "startTime": "2026-11-29T12:09:33.741Z",
+  "wallClockMs": 361075.738,
+  "overall": {
+    "total": 128,
+    "passed": 116,
+    "failed": 12,
+    "skipped": 0
+  },
+  "perBrowser": {
+    "chromium": {
+      "total": 64,
+      "passed": 58,
+      "failed": 6,
+      "skipped": 0
+    },
+    "firefox": {
+      "total": 64,
+      "passed": 58,
+      "failed": 6,
+      "skipped": 0
+    }
+  },
+  "perFile": {
+    "01-auth.spec.ts": {
+      "chromium": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "02-form-validation.spec.ts": {
+      "chromium": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "03-flows-crud.spec.ts": {
+      "chromium": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "04-settings-crud.spec.ts": {
+      "chromium": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "05-critical-workflow.spec.ts": {
+      "chromium": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "06-bypass-testing.spec.ts": {
+      "chromium": {
+        "total": 12,
+        "passed": 8,
+        "failed": 4,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 12,
+        "passed": 8,
+        "failed": 4,
+        "skipped": 0
+      }
+    },
+    "07-session-data.spec.ts": {
+      "chromium": {
+        "total": 11,
+        "passed": 9,
+        "failed": 2,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 11,
+        "passed": 9,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    "08-network-failures.spec.ts": {
+      "chromium": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "TC-AUTH-01",
+      "title": "new user can sign up and an inactive DB record is created",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-02",
+      "title": "unapproved user cannot sign in",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-03",
+      "title": "admin approval then successful login updates last_login_at",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-04",
+      "title": "logout ends the session and protects private routes",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-05",
+      "title": "wrong password is rejected with a clear message",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-06",
+      "title": "unknown username is rejected with the same generic message",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-07",
+      "title": "duplicate username is rejected at sign up",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-AUTH-08",
+      "title": "login session survives a page reload",
+      "file": "01-auth.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-01",
+      "title": "empty sign-up form shows required errors and sends nothing",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-02",
+      "title": "password confirmation mismatch blocks sign-up",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-03",
+      "title": "whitespace-only username is rejected by the sign-up form",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-04",
+      "title": "empty login form shows required errors and sends nothing",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-05",
+      "title": "sign-up trims surrounding spaces consistently with login",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-06",
+      "title": "Flow Details cannot be saved with an empty name",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-07",
+      "title": "Create Variable requires name and value",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-08",
+      "title": "re-using a variable name updates it instead of creating a duplicate",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [
+        "OBS-01: Create Variable silently overwrites an existing variable with the same name (no warning)"
+      ],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-09",
+      "title": "HTML/script in a flow name is rendered as text (no XSS)",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAL-10",
+      "title": "project name without letters or digits is rejected",
+      "file": "02-form-validation.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-01",
+      "title": "create a blank flow from the UI persists a flow row",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-02",
+      "title": "adding a component on the canvas is saved to flow.data",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-03",
+      "title": "rename flow and edit description via Flow Details",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-04",
+      "title": "duplicate a flow creates a second DB row",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-05",
+      "title": "delete a flow removes the DB row",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-FLOW-06",
+      "title": "search filters the flow list",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-PROJ-01",
+      "title": "create and rename a project (folder)",
+      "file": "03-flows-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAR-01",
+      "title": "create a Credential variable: stored encrypted, masked in UI",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAR-02",
+      "title": "create a Generic variable",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAR-03",
+      "title": "edit a variable value updates the DB",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-VAR-04",
+      "title": "delete a variable removes the DB row",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-KEY-01",
+      "title": "generate an API key that authenticates API calls",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-KEY-02",
+      "title": "deleting an API key revokes it",
+      "file": "04-settings-crud.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-E2E-01",
+      "title": "register, build, run and persist a chat flow",
+      "file": "05-critical-workflow.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-01",
+      "title": "empty password injected into a valid sign-up request is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [
+        "BUG-01: Server accepts sign-up with an empty password"
+      ],
+      "results": {
+        "chromium": "failed",
+        "firefox": "failed"
+      }
+    },
+    {
+      "id": "TC-BYP-02",
+      "title": "whitespace-only username sent directly to the API is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [
+        "BUG-02: Server accepts a whitespace-only username (UI blocks it)"
+      ],
+      "results": {
+        "chromium": "failed",
+        "firefox": "failed"
+      }
+    },
+    {
+      "id": "TC-BYP-03",
+      "title": "oversized username (500 chars) is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [
+        "BUG-03: No maximum length on username"
+      ],
+      "results": {
+        "chromium": "failed",
+        "firefox": "failed"
+      }
+    },
+    {
+      "id": "TC-BYP-04",
+      "title": "empty flow name injected into the Flow Details save is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [
+        "BUG-04: Server accepts empty / blank flow names (UI disables Save)"
+      ],
+      "results": {
+        "chromium": "failed",
+        "firefox": "failed"
+      }
+    },
+    {
+      "id": "TC-BYP-05",
+      "title": "project name without letters/digits is rejected by the server",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-06",
+      "title": "variable with empty name or value is rejected by the server",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-07",
+      "title": "sign-up ignores injected is_superuser / is_active",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-08",
+      "title": "creating a flow with someone else's user_id assigns it to the caller",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-09",
+      "title": "another user's flow cannot be read, modified or deleted (IDOR)",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-10",
+      "title": "opening another user's flow URL in the browser does not reveal it",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-11",
+      "title": "regular user cannot call administrator endpoints",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-BYP-12",
+      "title": "anonymous requests to protected endpoints are refused",
+      "file": "06-bypass-testing.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-01",
+      "title": "protected pages redirect to login without a session",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-02",
+      "title": "auth cookies are HttpOnly and not readable by page scripts",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-03",
+      "title": "corrupted access token and no refresh token forces re-login",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-04",
+      "title": "expired access cookie is renewed from the refresh token on reload",
+      "file": "07-session-data.spec.ts",
+      "bugs": [
+        "BUG-07: Session is not restored from a valid refresh token when the access cookie has expired"
+      ],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-05",
+      "title": "forged JWTs (alg=none / wrong signature) are rejected",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-06",
+      "title": "expired access token is rejected",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-07",
+      "title": "access token is no longer accepted after logout",
+      "file": "07-session-data.spec.ts",
+      "bugs": [
+        "BUG-05: Access token stays valid after logout (only the refresh token is revoked)"
+      ],
+      "results": {
+        "chromium": "failed",
+        "firefox": "failed"
+      }
+    },
+    {
+      "id": "TC-SESS-08",
+      "title": "refresh token is revoked on logout",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-09",
+      "title": "deactivating a user ends their live session",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-SESS-10",
+      "title": "two users in separate browser contexts see only their own data",
+      "file": "07-session-data.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-01",
+      "title": "login request dropped: error shown, retry succeeds",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-02",
+      "title": "sign-up hits a 500: error shown, no redirect, no account",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-03",
+      "title": "flow rename whose request is dropped reports an error",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-04",
+      "title": "slow API (4 s latency) still renders the flow list",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-05",
+      "title": "variable save gets 503: error shown, no phantom row, nothing in DB",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-06",
+      "title": "API key generation aborted: no key shown, error reported",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-07",
+      "title": "backend unreachable: the app tells the user instead of a blank page",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    },
+    {
+      "id": "TC-NET-08",
+      "title": "flow deletion fails: the flow stays listed and in the DB",
+      "file": "08-network-failures.spec.ts",
+      "bugs": [],
+      "results": {
+        "chromium": "passed",
+        "firefox": "passed"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "TC-BYP-01",
+      "title": "empty password injected into a valid sign-up request is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 2536,
+      "bugs": [
+        "BUG-01: Server accepts sign-up with an empty password"
+      ],
+      "error": "Error: server must reject an empty password"
+    },
+    {
+      "id": "TC-BYP-01",
+      "title": "empty password injected into a valid sign-up request is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 3193,
+      "bugs": [
+        "BUG-01: Server accepts sign-up with an empty password"
+      ],
+      "error": "Error: server must reject an empty password"
+    },
+    {
+      "id": "TC-BYP-02",
+      "title": "whitespace-only username sent directly to the API is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 339,
+      "bugs": [
+        "BUG-02: Server accepts a whitespace-only username (UI blocks it)"
+      ],
+      "error": "Error: expect(received).toBeGreaterThanOrEqual(expected)"
+    },
+    {
+      "id": "TC-BYP-02",
+      "title": "whitespace-only username sent directly to the API is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 260,
+      "bugs": [
+        "BUG-02: Server accepts a whitespace-only username (UI blocks it)"
+      ],
+      "error": "Error: expect(received).toBeGreaterThanOrEqual(expected)"
+    },
+    {
+      "id": "TC-BYP-03",
+      "title": "oversized username (500 chars) is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 526,
+      "bugs": [
+        "BUG-03: No maximum length on username"
+      ],
+      "error": "Error: expect(received).toBeGreaterThanOrEqual(expected)"
+    },
+    {
+      "id": "TC-BYP-03",
+      "title": "oversized username (500 chars) is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 233,
+      "bugs": [
+        "BUG-03: No maximum length on username"
+      ],
+      "error": "Error: expect(received).toBeGreaterThanOrEqual(expected)"
+    },
+    {
+      "id": "TC-BYP-04",
+      "title": "empty flow name injected into the Flow Details save is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 6239,
+      "bugs": [
+        "BUG-04: Server accepts empty / blank flow names (UI disables Save)"
+      ],
+      "error": "Error: blank name must not be persisted"
+    },
+    {
+      "id": "TC-BYP-04",
+      "title": "empty flow name injected into the Flow Details save is rejected",
+      "file": "06-bypass-testing.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 8361,
+      "bugs": [
+        "BUG-04: Server accepts empty / blank flow names (UI disables Save)"
+      ],
+      "error": "Error: blank name must not be persisted"
+    },
+    {
+      "id": "TC-SESS-04",
+      "title": "expired access cookie is renewed from the refresh token on reload",
+      "file": "07-session-data.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 22663,
+      "bugs": [
+        "BUG-07: Session is not restored from a valid refresh token when the access cookie has expired"
+      ],
+      "error": "Error: expect(locator).toBeVisible() failed"
+    },
+    {
+      "id": "TC-SESS-04",
+      "title": "expired access cookie is renewed from the refresh token on reload",
+      "file": "07-session-data.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 23975,
+      "bugs": [
+        "BUG-07: Session is not restored from a valid refresh token when the access cookie has expired"
+      ],
+      "error": "Error: expect(locator).toBeVisible() failed"
+    },
+    {
+      "id": "TC-SESS-07",
+      "title": "access token is no longer accepted after logout",
+      "file": "07-session-data.spec.ts",
+      "browser": "chromium",
+      "status": "failed",
+      "durationMs": 4012,
+      "bugs": [
+        "BUG-05: Access token stays valid after logout (only the refresh token is revoked)"
+      ],
+      "error": "Error: replayed access token after logout"
+    },
+    {
+      "id": "TC-SESS-07",
+      "title": "access token is no longer accepted after logout",
+      "file": "07-session-data.spec.ts",
+      "browser": "firefox",
+      "status": "failed",
+      "durationMs": 5548,
+      "bugs": [
+        "BUG-05: Access token stays valid after logout (only the refresh token is revoked)"
+      ],
+      "error": "Error: replayed access token after logout"
+    }
+  ]
+}

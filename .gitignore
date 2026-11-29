@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+e2e/.env
+app/langflow.env
+e2e/test-results/
+e2e/reports/html/
+e2e/playwright-report/
+*.log
+CSE731-final-project-*.pdf

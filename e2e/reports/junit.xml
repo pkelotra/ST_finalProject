@@ -1,0 +1,894 @@
+<testsuites id="" name="" tests="128" failures="12" skipped="0" errors="0" time="361.075738">
+<testsuite name="01-auth.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="8" failures="0" skipped="0" time="24.985" errors="0">
+<testcase name="Registration &amp; authentication › TC-AUTH-01 new user can sign up and an inactive DB record is created" classname="01-auth.spec.ts" time="2.562">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-02 unapproved user cannot sign in" classname="01-auth.spec.ts" time="3.276">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-03 admin approval then successful login updates last_login_at" classname="01-auth.spec.ts" time="3.717">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-04 logout ends the session and protects private routes" classname="01-auth.spec.ts" time="4.926">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-05 wrong password is rejected with a clear message" classname="01-auth.spec.ts" time="1.97">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-06 unknown username is rejected with the same generic message" classname="01-auth.spec.ts" time="1.512">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-07 duplicate username is rejected at sign up" classname="01-auth.spec.ts" time="3.158">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-08 login session survives a page reload" classname="01-auth.spec.ts" time="3.864">
+</testcase>
+</testsuite>
+<testsuite name="02-form-validation.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="10" failures="0" skipped="0" time="34.818" errors="0">
+<testcase name="Form validation (client side) › TC-VAL-01 empty sign-up form shows required errors and sends nothing" classname="02-form-validation.spec.ts" time="2.329">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-02 password confirmation mismatch blocks sign-up" classname="02-form-validation.spec.ts" time="2.22">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-03 whitespace-only username is rejected by the sign-up form" classname="02-form-validation.spec.ts" time="2.104">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-04 empty login form shows required errors and sends nothing" classname="02-form-validation.spec.ts" time="1.518">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-05 sign-up trims surrounding spaces consistently with login" classname="02-form-validation.spec.ts" time="4.785">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-06 Flow Details cannot be saved with an empty name" classname="02-form-validation.spec.ts" time="3.964">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-07 Create Variable requires name and value" classname="02-form-validation.spec.ts" time="2.968">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-08 re-using a variable name updates it instead of creating a duplicate" classname="02-form-validation.spec.ts" time="5.106">
+<properties>
+<property name="bug" value="OBS-01: Create Variable silently overwrites an existing variable with the same name (no warning)">
+</property>
+</properties>
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-09 HTML/script in a flow name is rendered as text (no XSS)" classname="02-form-validation.spec.ts" time="4.09">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-10 project name without letters or digits is rejected" classname="02-form-validation.spec.ts" time="5.734">
+</testcase>
+</testsuite>
+<testsuite name="03-flows-crud.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="7" failures="0" skipped="0" time="37.035" errors="0">
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-01 create a blank flow from the UI persists a flow row" classname="03-flows-crud.spec.ts" time="4.441">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-02 adding a component on the canvas is saved to flow.data" classname="03-flows-crud.spec.ts" time="11.195">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-03 rename flow and edit description via Flow Details" classname="03-flows-crud.spec.ts" time="4.905">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-04 duplicate a flow creates a second DB row" classname="03-flows-crud.spec.ts" time="4.034">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-05 delete a flow removes the DB row" classname="03-flows-crud.spec.ts" time="3.403">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-06 search filters the flow list" classname="03-flows-crud.spec.ts" time="4.449">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-PROJ-01 create and rename a project (folder)" classname="03-flows-crud.spec.ts" time="4.608">
+</testcase>
+</testsuite>
+<testsuite name="04-settings-crud.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="6" failures="0" skipped="0" time="26.283" errors="0">
+<testcase name="Settings records CRUD › TC-VAR-01 create a Credential variable: stored encrypted, masked in UI" classname="04-settings-crud.spec.ts" time="3.019">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-02 create a Generic variable" classname="04-settings-crud.spec.ts" time="3.051">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-03 edit a variable value updates the DB" classname="04-settings-crud.spec.ts" time="3.928">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-04 delete a variable removes the DB row" classname="04-settings-crud.spec.ts" time="9.738">
+</testcase>
+<testcase name="Settings records CRUD › TC-KEY-01 generate an API key that authenticates API calls" classname="04-settings-crud.spec.ts" time="3.322">
+</testcase>
+<testcase name="Settings records CRUD › TC-KEY-02 deleting an API key revokes it" classname="04-settings-crud.spec.ts" time="3.225">
+</testcase>
+</testsuite>
+<testsuite name="05-critical-workflow.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="1" failures="0" skipped="0" time="20.166" errors="0">
+<testcase name="TC-E2E-01 register, build, run and persist a chat flow" classname="05-critical-workflow.spec.ts" time="20.166">
+<properties>
+<property name="slow" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="06-bypass-testing.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="12" failures="4" skipped="0" time="21.022" errors="0">
+<testcase name="Bypass testing – value level › TC-BYP-01 empty password injected into a valid sign-up request is rejected" classname="06-bypass-testing.spec.ts" time="2.536">
+<properties>
+<property name="bug" value="BUG-01: Server accepts sign-up with an empty password">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="server must reject an empty password" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [chromium] › 06-bypass-testing.spec.ts:27:3 › Bypass testing – value level › TC-BYP-01 empty password injected into a valid sign-up request is rejected 
+
+    Error: server must reject an empty password
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      39 |     await signUpPage.submit(page).click();
+      40 |
+    > 41 |     expect((await response).status(), "server must reject an empty password").toBeGreaterThanOrEqual(400);
+         |                                                                               ^
+      42 |     expect(await db.userByName(username), "no account with empty password").toBeUndefined();
+      43 |   });
+      44 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:41:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-02 whitespace-only username sent directly to the API is rejected" classname="06-bypass-testing.spec.ts" time="0.339">
+<properties>
+<property name="bug" value="BUG-02: Server accepts a whitespace-only username (UI blocks it)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBeGreaterThanOrEqual(expected)" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [chromium] › 06-bypass-testing.spec.ts:45:3 › Bypass testing – value level › TC-BYP-02 whitespace-only username sent directly to the API is rejected 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      47 |     const username = " ".repeat(3 + Math.floor(Math.random() * 20));
+      48 |     const { status } = await signUp(username, "Valid@1234");
+    > 49 |     expect(status).toBeGreaterThanOrEqual(400);
+         |                    ^
+      50 |     expect(await db.userByName(username)).toBeUndefined();
+      51 |   });
+      52 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:49:20
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-03 oversized username (500 chars) is rejected" classname="06-bypass-testing.spec.ts" time="0.526">
+<properties>
+<property name="bug" value="BUG-03: No maximum length on username">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBeGreaterThanOrEqual(expected)" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [chromium] › 06-bypass-testing.spec.ts:53:3 › Bypass testing – value level › TC-BYP-03 oversized username (500 chars) is rejected 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      54 |     bug("BUG-03", "No maximum length on username");
+      55 |     const { status } = await signUp("u" + uniqueName("x") + "a".repeat(480), "Valid@1234");
+    > 56 |     expect(status).toBeGreaterThanOrEqual(400);
+         |                    ^
+      57 |   });
+      58 |
+      59 |   test("TC-BYP-04 empty flow name injected into the Flow Details save is rejected", async ({ page, user, db, bug }) => {
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:56:20
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-04 empty flow name injected into the Flow Details save is rejected" classname="06-bypass-testing.spec.ts" time="6.239">
+<properties>
+<property name="bug" value="BUG-04: Server accepts empty / blank flow names (UI disables Save)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="blank name must not be persisted" type="expect.not.toBe">
+<![CDATA[  [chromium] › 06-bypass-testing.spec.ts:59:3 › Bypass testing – value level › TC-BYP-04 empty flow name injected into the Flow Details save is rejected 
+
+    Error: blank name must not be persisted
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not ""
+
+      76 |
+      77 |     await page.waitForTimeout(1500);
+    > 78 |     expect((await db.flowById(flow.id))!.name.trim(), "blank name must not be persisted").not.toBe("");
+         |                                                                                               ^
+      79 |     await api.dispose();
+      80 |   });
+      81 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:78:95
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-05 project name without letters/digits is rejected by the server" classname="06-bypass-testing.spec.ts" time="0.404">
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-06 variable with empty name or value is rejected by the server" classname="06-bypass-testing.spec.ts" time="0.405">
+</testcase>
+<testcase name="Bypass testing – parameter level › TC-BYP-07 sign-up ignores injected is_superuser / is_active" classname="06-bypass-testing.spec.ts" time="2.367">
+</testcase>
+<testcase name="Bypass testing – parameter level › TC-BYP-08 creating a flow with someone else&apos;s user_id assigns it to the caller" classname="06-bypass-testing.spec.ts" time="0.816">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-09 another user&apos;s flow cannot be read, modified or deleted (IDOR)" classname="06-bypass-testing.spec.ts" time="0.926">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-10 opening another user&apos;s flow URL in the browser does not reveal it" classname="06-bypass-testing.spec.ts" time="4.385">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-11 regular user cannot call administrator endpoints" classname="06-bypass-testing.spec.ts" time="1.042">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-12 anonymous requests to protected endpoints are refused" classname="06-bypass-testing.spec.ts" time="1.037">
+</testcase>
+</testsuite>
+<testsuite name="07-session-data.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="11" failures="2" skipped="0" time="54.502" errors="0">
+<testcase name="Session data manipulation › TC-SESS-01 protected pages redirect to login without a session" classname="07-session-data.spec.ts" time="4.654">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-02 auth cookies are HttpOnly and not readable by page scripts" classname="07-session-data.spec.ts" time="3.431">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-03 corrupted access token and no refresh token forces re-login" classname="07-session-data.spec.ts" time="2.689">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-04 expired access cookie is renewed from the refresh token on reload" classname="07-session-data.spec.ts" time="22.663">
+<properties>
+<property name="bug" value="BUG-07: Session is not restored from a valid refresh token when the access cookie has expired">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › 07-session-data.spec.ts:50:3 › Session data manipulation › TC-SESS-04 expired access cookie is renewed from the refresh token on reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Global Variables' })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Global Variables' }) with timeout 20000ms
+      - waiting for getByRole('heading', { name: 'Global Variables' })
+
+
+      57 |     expect(await cookie(page.context(), "refresh_token_lf")).toBeDefined();
+      58 |     await page.goto("/settings/global-variables");
+    > 59 |     await expect(page.getByRole("heading", { name: "Global Variables" })).toBeVisible({ timeout: 20_000 });
+         |                                                                           ^
+      60 |   });
+      61 |
+      62 |   test("TC-SESS-04b corrupted access token with a valid refresh token", async ({ page, user }) => {
+        at /home/pranay/Mycodes/STproject/e2e/tests/07-session-data.spec.ts:59:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-04b corrupted access token with a valid refresh token" classname="07-session-data.spec.ts" time="3.543">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-05 forged JWTs (alg=none / wrong signature) are rejected" classname="07-session-data.spec.ts" time="0.473">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-06 expired access token is rejected" classname="07-session-data.spec.ts" time="0.407">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-07 access token is no longer accepted after logout" classname="07-session-data.spec.ts" time="4.012">
+<properties>
+<property name="bug" value="BUG-05: Access token stays valid after logout (only the refresh token is revoked)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="replayed access token after logout" type="expect.toBe">
+<![CDATA[  [chromium] › 07-session-data.spec.ts:102:3 › Session data manipulation › TC-SESS-07 access token is no longer accepted after logout 
+
+    Error: replayed access token after logout
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      108 |     const replay = await authedClient(access);
+      109 |     const res = await replay.get(`${API}/users/whoami`);
+    > 110 |     expect(res.status(), "replayed access token after logout").toBe(401);
+          |                                                                ^
+      111 |     await replay.dispose();
+      112 |   });
+      113 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/07-session-data.spec.ts:110:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-08 refresh token is revoked on logout" classname="07-session-data.spec.ts" time="3.436">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-09 deactivating a user ends their live session" classname="07-session-data.spec.ts" time="3.309">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-10 two users in separate browser contexts see only their own data" classname="07-session-data.spec.ts" time="5.885">
+</testcase>
+</testsuite>
+<testsuite name="08-network-failures.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="chromium" tests="9" failures="0" skipped="0" time="83.684" errors="0">
+<testcase name="Network failures › TC-NET-01 login request dropped: error shown, retry succeeds" classname="08-network-failures.spec.ts" time="2.923">
+</testcase>
+<testcase name="Network failures › TC-NET-02 sign-up hits a 500: error shown, no redirect, no account" classname="08-network-failures.spec.ts" time="10.022">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-03 flow rename whose request is dropped reports an error" classname="08-network-failures.spec.ts" time="11.093">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-03b rename made while offline is applied once back online" classname="08-network-failures.spec.ts" time="7.118">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-04 slow API (4 s latency) still renders the flow list" classname="08-network-failures.spec.ts" time="19.647">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-05 variable save gets 503: error shown, no phantom row, nothing in DB" classname="08-network-failures.spec.ts" time="3.849">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-06 API key generation aborted: no key shown, error reported" classname="08-network-failures.spec.ts" time="3.819">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-07 backend unreachable: the app tells the user instead of a blank page" classname="08-network-failures.spec.ts" time="10.801">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-08 flow deletion fails: the flow stays listed and in the DB" classname="08-network-failures.spec.ts" time="14.412">
+</testcase>
+</testsuite>
+<testsuite name="01-auth.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="8" failures="0" skipped="0" time="30.308" errors="0">
+<testcase name="Registration &amp; authentication › TC-AUTH-01 new user can sign up and an inactive DB record is created" classname="01-auth.spec.ts" time="3.436">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-02 unapproved user cannot sign in" classname="01-auth.spec.ts" time="4.764">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-03 admin approval then successful login updates last_login_at" classname="01-auth.spec.ts" time="4.744">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-04 logout ends the session and protects private routes" classname="01-auth.spec.ts" time="5.792">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-05 wrong password is rejected with a clear message" classname="01-auth.spec.ts" time="2.743">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-06 unknown username is rejected with the same generic message" classname="01-auth.spec.ts" time="1.847">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-07 duplicate username is rejected at sign up" classname="01-auth.spec.ts" time="2.361">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-08 login session survives a page reload" classname="01-auth.spec.ts" time="4.621">
+</testcase>
+</testsuite>
+<testsuite name="02-form-validation.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="10" failures="0" skipped="0" time="45.307" errors="0">
+<testcase name="Form validation (client side) › TC-VAL-01 empty sign-up form shows required errors and sends nothing" classname="02-form-validation.spec.ts" time="2.894">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-02 password confirmation mismatch blocks sign-up" classname="02-form-validation.spec.ts" time="2.455">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-03 whitespace-only username is rejected by the sign-up form" classname="02-form-validation.spec.ts" time="2.797">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-04 empty login form shows required errors and sends nothing" classname="02-form-validation.spec.ts" time="2.283">
+</testcase>
+<testcase name="Form validation (client side) › TC-VAL-05 sign-up trims surrounding spaces consistently with login" classname="02-form-validation.spec.ts" time="5.062">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-06 Flow Details cannot be saved with an empty name" classname="02-form-validation.spec.ts" time="4.866">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-07 Create Variable requires name and value" classname="02-form-validation.spec.ts" time="4.943">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-08 re-using a variable name updates it instead of creating a duplicate" classname="02-form-validation.spec.ts" time="8.323">
+<properties>
+<property name="bug" value="OBS-01: Create Variable silently overwrites an existing variable with the same name (no warning)">
+</property>
+</properties>
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-09 HTML/script in a flow name is rendered as text (no XSS)" classname="02-form-validation.spec.ts" time="4.88">
+</testcase>
+<testcase name="Form validation (client side) › authenticated forms › TC-VAL-10 project name without letters or digits is rejected" classname="02-form-validation.spec.ts" time="6.804">
+</testcase>
+</testsuite>
+<testsuite name="03-flows-crud.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="7" failures="0" skipped="0" time="49.054" errors="0">
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-01 create a blank flow from the UI persists a flow row" classname="03-flows-crud.spec.ts" time="5.821">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-02 adding a component on the canvas is saved to flow.data" classname="03-flows-crud.spec.ts" time="13.504">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-03 rename flow and edit description via Flow Details" classname="03-flows-crud.spec.ts" time="6.331">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-04 duplicate a flow creates a second DB row" classname="03-flows-crud.spec.ts" time="5.922">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-05 delete a flow removes the DB row" classname="03-flows-crud.spec.ts" time="6.337">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-FLOW-06 search filters the flow list" classname="03-flows-crud.spec.ts" time="5.873">
+</testcase>
+<testcase name="Flows &amp; projects CRUD › TC-PROJ-01 create and rename a project (folder)" classname="03-flows-crud.spec.ts" time="5.266">
+</testcase>
+</testsuite>
+<testsuite name="04-settings-crud.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="6" failures="0" skipped="0" time="35.656" errors="0">
+<testcase name="Settings records CRUD › TC-VAR-01 create a Credential variable: stored encrypted, masked in UI" classname="04-settings-crud.spec.ts" time="5.081">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-02 create a Generic variable" classname="04-settings-crud.spec.ts" time="5.294">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-03 edit a variable value updates the DB" classname="04-settings-crud.spec.ts" time="5.312">
+</testcase>
+<testcase name="Settings records CRUD › TC-VAR-04 delete a variable removes the DB row" classname="04-settings-crud.spec.ts" time="10.192">
+</testcase>
+<testcase name="Settings records CRUD › TC-KEY-01 generate an API key that authenticates API calls" classname="04-settings-crud.spec.ts" time="4.729">
+</testcase>
+<testcase name="Settings records CRUD › TC-KEY-02 deleting an API key revokes it" classname="04-settings-crud.spec.ts" time="5.048">
+</testcase>
+</testsuite>
+<testsuite name="05-critical-workflow.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="1" failures="0" skipped="0" time="22.639" errors="0">
+<testcase name="TC-E2E-01 register, build, run and persist a chat flow" classname="05-critical-workflow.spec.ts" time="22.639">
+<properties>
+<property name="slow" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="06-bypass-testing.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="12" failures="4" skipped="0" time="26.546" errors="0">
+<testcase name="Bypass testing – value level › TC-BYP-01 empty password injected into a valid sign-up request is rejected" classname="06-bypass-testing.spec.ts" time="3.193">
+<properties>
+<property name="bug" value="BUG-01: Server accepts sign-up with an empty password">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/video.webm]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="server must reject an empty password" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [firefox] › 06-bypass-testing.spec.ts:27:3 › Bypass testing – value level › TC-BYP-01 empty password injected into a valid sign-up request is rejected 
+
+    Error: server must reject an empty password
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      39 |     await signUpPage.submit(page).click();
+      40 |
+    > 41 |     expect((await response).status(), "server must reject an empty password").toBeGreaterThanOrEqual(400);
+         |                                                                               ^
+      42 |     expect(await db.userByName(username), "no account with empty password").toBeUndefined();
+      43 |   });
+      44 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:41:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-cfe13-sign-up-request-is-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-02 whitespace-only username sent directly to the API is rejected" classname="06-bypass-testing.spec.ts" time="0.26">
+<properties>
+<property name="bug" value="BUG-02: Server accepts a whitespace-only username (UI blocks it)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBeGreaterThanOrEqual(expected)" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [firefox] › 06-bypass-testing.spec.ts:45:3 › Bypass testing – value level › TC-BYP-02 whitespace-only username sent directly to the API is rejected 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      47 |     const username = " ".repeat(3 + Math.floor(Math.random() * 20));
+      48 |     const { status } = await signUp(username, "Valid@1234");
+    > 49 |     expect(status).toBeGreaterThanOrEqual(400);
+         |                    ^
+      50 |     expect(await db.userByName(username)).toBeUndefined();
+      51 |   });
+      52 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:49:20
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-b944f-ctly-to-the-API-is-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-03 oversized username (500 chars) is rejected" classname="06-bypass-testing.spec.ts" time="0.233">
+<properties>
+<property name="bug" value="BUG-03: No maximum length on username">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBeGreaterThanOrEqual(expected)" type="expect.toBeGreaterThanOrEqual">
+<![CDATA[  [firefox] › 06-bypass-testing.spec.ts:53:3 › Bypass testing – value level › TC-BYP-03 oversized username (500 chars) is rejected 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      54 |     bug("BUG-03", "No maximum length on username");
+      55 |     const { status } = await signUp("u" + uniqueName("x") + "a".repeat(480), "Valid@1234");
+    > 56 |     expect(status).toBeGreaterThanOrEqual(400);
+         |                    ^
+      57 |   });
+      58 |
+      59 |   test("TC-BYP-04 empty flow name injected into the Flow Details save is rejected", async ({ page, user, db, bug }) => {
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:56:20
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-6d80e-rname-500-chars-is-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-04 empty flow name injected into the Flow Details save is rejected" classname="06-bypass-testing.spec.ts" time="8.361">
+<properties>
+<property name="bug" value="BUG-04: Server accepts empty / blank flow names (UI disables Save)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/video.webm]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="blank name must not be persisted" type="expect.not.toBe">
+<![CDATA[  [firefox] › 06-bypass-testing.spec.ts:59:3 › Bypass testing – value level › TC-BYP-04 empty flow name injected into the Flow Details save is rejected 
+
+    Error: blank name must not be persisted
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not ""
+
+      76 |
+      77 |     await page.waitForTimeout(1500);
+    > 78 |     expect((await db.flowById(flow.id))!.name.trim(), "blank name must not be persisted").not.toBe("");
+         |                                                                                               ^
+      79 |     await api.dispose();
+      80 |   });
+      81 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/06-bypass-testing.spec.ts:78:95
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/06-bypass-testing-Bypass-t-96c92-ow-Details-save-is-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-05 project name without letters/digits is rejected by the server" classname="06-bypass-testing.spec.ts" time="0.577">
+</testcase>
+<testcase name="Bypass testing – value level › TC-BYP-06 variable with empty name or value is rejected by the server" classname="06-bypass-testing.spec.ts" time="0.462">
+</testcase>
+<testcase name="Bypass testing – parameter level › TC-BYP-07 sign-up ignores injected is_superuser / is_active" classname="06-bypass-testing.spec.ts" time="3.982">
+</testcase>
+<testcase name="Bypass testing – parameter level › TC-BYP-08 creating a flow with someone else&apos;s user_id assigns it to the caller" classname="06-bypass-testing.spec.ts" time="0.706">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-09 another user&apos;s flow cannot be read, modified or deleted (IDOR)" classname="06-bypass-testing.spec.ts" time="1.035">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-10 opening another user&apos;s flow URL in the browser does not reveal it" classname="06-bypass-testing.spec.ts" time="6.097">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-11 regular user cannot call administrator endpoints" classname="06-bypass-testing.spec.ts" time="0.833">
+</testcase>
+<testcase name="Bypass testing – control-flow level (unauthorized access) › TC-BYP-12 anonymous requests to protected endpoints are refused" classname="06-bypass-testing.spec.ts" time="0.807">
+</testcase>
+</testsuite>
+<testsuite name="07-session-data.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="11" failures="2" skipped="0" time="66.591" errors="0">
+<testcase name="Session data manipulation › TC-SESS-01 protected pages redirect to login without a session" classname="07-session-data.spec.ts" time="6.14">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-02 auth cookies are HttpOnly and not readable by page scripts" classname="07-session-data.spec.ts" time="3.322">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-03 corrupted access token and no refresh token forces re-login" classname="07-session-data.spec.ts" time="4.54">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-04 expired access cookie is renewed from the refresh token on reload" classname="07-session-data.spec.ts" time="23.975">
+<properties>
+<property name="bug" value="BUG-07: Session is not restored from a valid refresh token when the access cookie has expired">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/video.webm]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [firefox] › 07-session-data.spec.ts:50:3 › Session data manipulation › TC-SESS-04 expired access cookie is renewed from the refresh token on reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Global Variables' })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Global Variables' }) with timeout 20000ms
+      - waiting for getByRole('heading', { name: 'Global Variables' })
+
+
+      57 |     expect(await cookie(page.context(), "refresh_token_lf")).toBeDefined();
+      58 |     await page.goto("/settings/global-variables");
+    > 59 |     await expect(page.getByRole("heading", { name: "Global Variables" })).toBeVisible({ timeout: 20_000 });
+         |                                                                           ^
+      60 |   });
+      61 |
+      62 |   test("TC-SESS-04b corrupted access token with a valid refresh token", async ({ page, user }) => {
+        at /home/pranay/Mycodes/STproject/e2e/tests/07-session-data.spec.ts:59:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/07-session-data-Session-da-42700-the-refresh-token-on-reload-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-04b corrupted access token with a valid refresh token" classname="07-session-data.spec.ts" time="4.395">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-05 forged JWTs (alg=none / wrong signature) are rejected" classname="07-session-data.spec.ts" time="0.506">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-06 expired access token is rejected" classname="07-session-data.spec.ts" time="0.452">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-07 access token is no longer accepted after logout" classname="07-session-data.spec.ts" time="5.548">
+<properties>
+<property name="bug" value="BUG-05: Access token stays valid after logout (only the refresh token is revoked)">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/video.webm]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/error-context.md]]
+
+[[ATTACHMENT|../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/trace.zip]]
+]]>
+</system-out>
+<failure message="replayed access token after logout" type="expect.toBe">
+<![CDATA[  [firefox] › 07-session-data.spec.ts:102:3 › Session data manipulation › TC-SESS-07 access token is no longer accepted after logout 
+
+    Error: replayed access token after logout
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      108 |     const replay = await authedClient(access);
+      109 |     const res = await replay.get(`${API}/users/whoami`);
+    > 110 |     expect(res.status(), "replayed access token after logout").toBe(401);
+          |                                                                ^
+      111 |     await replay.dispose();
+      112 |   });
+      113 |
+        at /home/pranay/Mycodes/STproject/e2e/tests/07-session-data.spec.ts:110:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/07-session-data-Session-da-e0196-onger-accepted-after-logout-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-08 refresh token is revoked on logout" classname="07-session-data.spec.ts" time="5.361">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-09 deactivating a user ends their live session" classname="07-session-data.spec.ts" time="4.825">
+</testcase>
+<testcase name="Session data manipulation › TC-SESS-10 two users in separate browser contexts see only their own data" classname="07-session-data.spec.ts" time="7.527">
+</testcase>
+</testsuite>
+<testsuite name="08-network-failures.spec.ts" timestamp="2026-11-29T12:09:33.869Z" hostname="firefox" tests="9" failures="0" skipped="0" time="88.735" errors="0">
+<testcase name="Network failures › TC-NET-01 login request dropped: error shown, retry succeeds" classname="08-network-failures.spec.ts" time="3.043">
+</testcase>
+<testcase name="Network failures › TC-NET-02 sign-up hits a 500: error shown, no redirect, no account" classname="08-network-failures.spec.ts" time="9.576">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-03 flow rename whose request is dropped reports an error" classname="08-network-failures.spec.ts" time="11.877">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-03b rename made while offline is applied once back online" classname="08-network-failures.spec.ts" time="9.147">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-04 slow API (4 s latency) still renders the flow list" classname="08-network-failures.spec.ts" time="22.21">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-05 variable save gets 503: error shown, no phantom row, nothing in DB" classname="08-network-failures.spec.ts" time="4.176">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-06 API key generation aborted: no key shown, error reported" classname="08-network-failures.spec.ts" time="3.816">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-07 backend unreachable: the app tells the user instead of a blank page" classname="08-network-failures.spec.ts" time="10.81">
+</testcase>
+<testcase name="Network failures › authenticated › TC-NET-08 flow deletion fails: the flow stays listed and in the DB" classname="08-network-failures.spec.ts" time="14.08">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,26 @@
+{
+  "name": "langflow-e2e-tests",
+  "version": "1.0.0",
+  "description": "CSE731 end-to-end functional test suite for Langflow (Playwright)",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:all-browsers": "INCLUDE_WEBKIT=1 playwright test",
+    "summary": "node scripts/summarize.mjs",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "build:report": "node scripts/build-report.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "marked": "^18.3.0",
+    "pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

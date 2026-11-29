@@ -1,0 +1,1407 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CSE731 Final Project – Langflow E2E Testing</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #111827; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; } h2 { font-size: 14pt; border-bottom: 1.5px solid #1f2937; padding-bottom: 3pt; margin-top: 18pt; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: #1e3a8a; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.6pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; } th, td { border: 1px solid #cbd5e1; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; } code { font-size: 8.6pt; background: #f1f5f9; padding: 0 2px; border-radius: 2px; }
+  pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 6pt; font-size: 8.3pt; white-space: pre-wrap; page-break-inside: avoid; }
+  pre code { background: none; } figure { margin: 8pt 0; page-break-inside: avoid; } figure svg { width: 100%; height: auto; }
+  figcaption { text-align: center; font-size: 8.5pt; color: #475569; } hr { border: 0; border-top: 1px solid #e2e8f0; }
+  td:first-child { white-space: nowrap; }
+  .fail { color: #b91c1c; font-weight: 700; } .pass { color: #15803d; } h3 + ul { margin-top: 2pt; }
+</style></head><body><h1>CSE731 Software Testing: Final Project Report</h1>
+<h2>End-to-end functional testing of Langflow 1.13.4</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Team</strong></td>
+<td>[NAME 1] ([ROLL-NO-1]) · [NAME 2] ([ROLL-NO-2])</td>
+</tr>
+<tr>
+<td><strong>Application under test</strong></td>
+<td>Langflow 1.13.4, <a href="https://github.com/langflow-ai/langflow">https://github.com/langflow-ai/langflow</a> (tag <code>v1.13.4</code>, commit <code>d4565c3</code>)</td>
+</tr>
+<tr>
+<td><strong>Test repository</strong></td>
+<td>[REPOSITORY-URL]</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Playwright Test 1.65.1 (TypeScript), node-postgres, PostgreSQL 16</td>
+</tr>
+<tr>
+<td><strong>Report date</strong></td>
+<td>2026-11-29</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1. Application under test</h2>
+<h3>1.1 Why Langflow</h3>
+<p>Langflow is an open-source visual builder for AI workflows (&quot;flows&quot;). It meets the project brief:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement in brief</th>
+<th>How Langflow meets it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full web application with web UI, application server and database</td>
+<td>React 19 SPA, FastAPI/Uvicorn server, PostgreSQL (or SQLite) via SQLModel + Alembic</td>
+</tr>
+<tr>
+<td>User registration and/or authentication</td>
+<td>Public sign-up page, <strong>administrator approval</strong> of new accounts, JWT sessions in HttpOnly cookies, logout and refresh tokens</td>
+</tr>
+<tr>
+<td>Adding / editing records that update the database</td>
+<td>Flows, projects (folders), global variables (encrypted credentials), API keys, chat messages</td>
+</tr>
+<tr>
+<td>Critical workflow</td>
+<td>Register → approval → login → build a flow on the canvas → run it in the Playground → messages saved → rename → logout</td>
+</tr>
+<tr>
+<td>Licensing for academic use and contribution</td>
+<td><strong>MIT License</strong>, no Contributor License Agreement. Contributions go through GitHub pull requests against the <code>release-X.Y.Z</code> branch (see <code>CONTRIBUTING.md</code>).</td>
+</tr>
+</tbody></table>
+<p>Langflow is configured in <strong>multi-user mode</strong> (<code>LANGFLOW_AUTO_LOGIN=false</code>, <code>LANGFLOW_NEW_USER_IS_ACTIVE=false</code>) on <strong>PostgreSQL</strong>, so every authentication path and every database write is exercised. A <em>Chat Input → Chat Output</em> flow is used for execution, so no external LLM or API key is needed and the tests are deterministic.</p>
+<h3>1.2 Architecture</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .zone { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 4; }
+    .title { font-weight: 700; font-size: 14px; fill: #0f172a; }
+    .zoneTitle { font-weight: 700; font-size: 12px; fill: #475569; letter-spacing: .05em; }
+    .small { font-size: 11.5px; fill: #334155; }
+    .edge { stroke: #334155; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .fault { stroke: #b91c1c; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrowRed); }
+    .label { font-size: 11px; fill: #334155; }
+    .faultLabel { font-size: 11px; fill: #b91c1c; }
+  </style>
+
+  <!-- ===== Test harness ===== -->
+  <rect class="zone" x="15" y="15" width="290" height="560" rx="12"/>
+  <text class="zoneTitle" x="30" y="38">TEST HARNESS (Node.js 22)</text>
+
+  <rect class="box" x="30" y="55" width="260" height="110" rx="8"/>
+  <text class="title" x="45" y="78">Playwright Test runner</text>
+  <text class="small" x="45" y="98">8 spec files, 64 test cases</text>
+  <text class="small" x="45" y="115">fixtures: admin, fresh user, db</text>
+  <text class="small" x="45" y="132">reporters: list, HTML, JSON, JUnit</text>
+  <text class="small" x="45" y="149">projects: chromium, firefox, webkit*</text>
+
+  <rect class="box" x="30" y="190" width="260" height="80" rx="8"/>
+  <text class="title" x="45" y="213">page.route / setOffline</text>
+  <text class="small" x="45" y="233">fault injection: abort, 5xx, latency,</text>
+  <text class="small" x="45" y="250">in-flight request rewriting (bypass)</text>
+
+  <rect class="box" x="30" y="295" width="260" height="80" rx="8"/>
+  <text class="title" x="45" y="318">APIRequestContext</text>
+  <text class="small" x="45" y="338">admin approval, direct bypass calls,</text>
+  <text class="small" x="45" y="355">token replay and forgery</text>
+
+  <rect class="box" x="30" y="400" width="260" height="95" rx="8"/>
+  <text class="title" x="45" y="423">DB oracle (node-postgres)</text>
+  <text class="small" x="45" y="443">asserts rows in user, flow, folder,</text>
+  <text class="small" x="45" y="460">variable, apikey, message after</text>
+  <text class="small" x="45" y="477">every state-changing UI step</text>
+
+  <text class="small" x="30" y="560" font-style="italic">* WebKit is opt-in (needs extra OS libraries)</text>
+
+  <!-- ===== Browser ===== -->
+  <rect class="zone" x="330" y="15" width="240" height="300" rx="12"/>
+  <text class="zoneTitle" x="345" y="38">BROWSER</text>
+  <rect class="box" x="350" y="55" width="200" height="240" rx="8"/>
+  <text class="title" x="365" y="78">Langflow web UI</text>
+  <text class="small" x="365" y="98">React 19 + TypeScript SPA</text>
+  <text class="small" x="365" y="115">Vite build, served by backend</text>
+  <text class="small" x="365" y="141">React Flow canvas</text>
+  <text class="small" x="365" y="158">Zustand stores</text>
+  <text class="small" x="365" y="175">TanStack Query + axios</text>
+  <text class="small" x="365" y="201">Session in HttpOnly cookies:</text>
+  <text class="small" x="365" y="218">access_token_lf (1 h)</text>
+  <text class="small" x="365" y="235">refresh_token_lf (7 d)</text>
+
+  <!-- ===== Server ===== -->
+  <rect class="zone" x="605" y="15" width="270" height="560" rx="12"/>
+  <text class="zoneTitle" x="620" y="38">APPLICATION SERVER :7860</text>
+
+  <rect class="box" x="620" y="55" width="240" height="70" rx="8"/>
+  <text class="title" x="635" y="78">Uvicorn / FastAPI</text>
+  <text class="small" x="635" y="98">serves the SPA's static files and</text>
+  <text class="small" x="635" y="115">the REST API (/api/v1, /api/v2)</text>
+
+  <rect class="box" x="620" y="145" width="240" height="150" rx="8"/>
+  <text class="title" x="635" y="168">API routers</text>
+  <text class="small" x="635" y="188">/login /refresh /logout /session</text>
+  <text class="small" x="635" y="205">/users (sign-up, approval)</text>
+  <text class="small" x="635" y="222">/flows /projects</text>
+  <text class="small" x="635" y="239">/variables /api_key</text>
+  <text class="small" x="635" y="256">/build (run flow, event stream)</text>
+  <text class="small" x="635" y="273">/monitor/messages</text>
+
+  <rect class="box" x="620" y="315" width="240" height="85" rx="8"/>
+  <text class="title" x="635" y="338">Services</text>
+  <text class="small" x="635" y="358">auth: JWT, bcrypt, Fernet</text>
+  <text class="small" x="635" y="375">rate limiter, variable service,</text>
+  <text class="small" x="635" y="392">authorization (casbin)</text>
+
+  <rect class="box" x="620" y="420" width="240" height="95" rx="8"/>
+  <text class="title" x="635" y="443">lfx graph engine</text>
+  <text class="small" x="635" y="463">executes a flow component by</text>
+  <text class="small" x="635" y="480">component (Chat Input to Chat</text>
+  <text class="small" x="635" y="497">Output in TC-E2E-01)</text>
+
+  <!-- ===== Database ===== -->
+  <rect class="zone" x="900" y="15" width="185" height="560" rx="12"/>
+  <text class="zoneTitle" x="915" y="38">DATABASE</text>
+  <rect class="box" x="912" y="145" width="163" height="225" rx="8"/>
+  <text class="title" x="930" y="168">PostgreSQL 16</text>
+  <text class="small" x="930" y="188">db: langflow_test</text>
+  <text class="small" x="930" y="205">SQLModel/SQLAlchemy</text>
+  <text class="small" x="930" y="222">+ Alembic migrations</text>
+  <text class="small" x="930" y="248">user, flow, folder,</text>
+  <text class="small" x="930" y="265">variable, apikey,</text>
+  <text class="small" x="930" y="282">message, transaction,</text>
+  <text class="small" x="930" y="299">refresh_token_session</text>
+  <text class="small" x="930" y="316">(60+ tables)</text>
+
+  <!-- ===== Edges ===== -->
+  <path class="edge" d="M290,110 H350"/>
+  <text class="label" x="300" y="102">drives</text>
+
+  <path class="fault" d="M290,230 H350"/>
+  <text class="faultLabel" x="296" y="222">intercept</text>
+
+  <path class="edge" d="M550,90 H620"/>
+  <text class="label" x="560" y="82">HTTP/JSON</text>
+
+  <path class="edge" d="M290,335 H588 V230 H620"/>
+  <text class="label" x="400" y="328">direct HTTP calls</text>
+
+  <path class="edge" d="M740,125 V145"/>
+  <path class="edge" d="M740,295 V315"/>
+  <path class="edge" d="M740,400 V420"/>
+
+  <path class="edge" d="M860,357 H887 V300 H915"/>
+  <text class="label" x="866" y="350">SQL</text>
+
+  <path class="edge" d="M290,450 H585 V545 H992 V370"/>
+  <text class="label" x="640" y="538">read-only SQL assertions (test oracle)</text>
+</svg>
+<figcaption>Figure 1: Architecture of the system under test and the test harness</figcaption></figure>
+<ul>
+<li><strong>Browser tier.</strong> A React 19 + TypeScript single-page app built with Vite. It uses React Flow for the canvas, Zustand for state, and TanStack Query with axios for server calls. The session is held in HttpOnly cookies: <code>access_token_lf</code> lasts 1 h and <code>refresh_token_lf</code> lasts 7 days.</li>
+<li><strong>Application tier.</strong> A single Uvicorn/FastAPI process serves both the static SPA and the REST API (<code>/api/v1</code>). The routers used by the tests are <code>login</code>, <code>users</code>, <code>flows</code>, <code>projects</code>, <code>variables</code>, <code>api_key</code>, <code>build</code> and <code>monitor</code>. Services provide JWT auth (HS256), bcrypt password hashing, Fernet encryption of credentials, a login rate limiter and casbin authorisation. The <code>lfx</code> graph engine executes flows.</li>
+<li><strong>Data tier.</strong> PostgreSQL 16 database <code>langflow_test</code>, with schema managed by Alembic. The tests read the tables <code>user</code>, <code>flow</code>, <code>folder</code>, <code>variable</code>, <code>apikey</code> and <code>message</code>.</li>
+<li><strong>Test harness.</strong> Playwright Test drives real browsers. <code>page.route</code> and <code>context.setOffline</code> inject faults and rewrite requests in flight. <code>APIRequestContext</code> makes direct HTTP calls for administrator approval, bypass requests and token replay. A <strong>read-only node-postgres client is the test oracle</strong>: every state-changing UI step is confirmed in the database, not only on screen.</li>
+</ul>
+<hr>
+<h2>2. Testing problems considered</h2>
+<ol>
+<li><strong>Registration and authentication.</strong> Sign-up, the inactive-until-approved rule, login and logout, generic error messages (no username enumeration), password hashing at rest, session persistence across reloads.</li>
+<li><strong>Record management with database side effects.</strong> Create, edit, duplicate, delete and search flows. Create and rename projects. Global variables (Credential values encrypted and masked, Generic values plain). API keys (shown once, hashed at rest, usable for API calls, revoked on delete). Canvas edits auto-saved to <code>flow.data</code>.</li>
+<li><strong>Critical workflow.</strong> One continuous journey across the whole application, with a database check after each step.</li>
+<li><strong>Client-side form validation (negative and edge cases).</strong> Required fields, password confirmation, whitespace-only and padded input, disabled Save buttons, duplicate names, script injection in names.</li>
+<li><strong>Client-side bypass testing</strong> (required technique, after Offutt et al.). Every rule the UI enforces is circumvented, either by rewriting the request after the browser&#39;s own validation has passed or by calling the server directly. This is done at three levels:<ul>
+<li><em>value level</em>: empty password, blank username, oversized username, blank flow name, invalid project or variable names;</li>
+<li><em>parameter level</em>: mass assignment of <code>is_superuser</code>/<code>is_active</code>, a tampered <code>user_id</code>;</li>
+<li><em>control-flow level</em>: IDOR on another user&#39;s flow, administrator-only endpoints, anonymous access, deep links.</li>
+</ul>
+</li>
+<li><strong>Session-data based testing.</strong> The client-side session state is manipulated: missing cookies, corrupted tokens, forged JWTs (<code>alg=none</code>, tampered payload), expired tokens, tokens replayed after logout, refresh-token revocation, deactivating a user mid-session, cookie flags, isolation between two browser contexts.</li>
+<li><strong>Network failures.</strong> Dropped requests, synthetic 500 and 503 responses, a 4-second latency, the browser going offline and back online, and a completely unreachable backend. For each, the tests check the message shown to the user, that recovery works, and that no partial or phantom data is written.</li>
+<li><strong>Cross-browser behaviour.</strong> Chromium and Firefox. WebKit is wired in but opt-in (see §4).</li>
+</ol>
+<p>Out of scope: LLM-backed components (non-deterministic and need paid keys), load and performance testing, and the third-party marketplace and integrations.</p>
+<hr>
+<h2>3. Choice of tools</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Tool</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Browser automation</td>
+<td><strong>Playwright Test</strong> (TypeScript)</td>
+<td>One API for Chromium, Firefox and WebKit. Auto-waiting, role-based locators, and built-in <strong>network interception</strong> (<code>page.route</code>: abort, fulfill, rewrite). <strong>Offline emulation</strong>, isolated browser contexts (two users at once), cookie access for session tests, plus traces, video and HTML/JSON/JUnit reports. Cypress cannot drive two origins or contexts as easily and has no Firefox offline mode. Selenium would need a separate proxy for interception.</td>
+</tr>
+<tr>
+<td>API-level steps</td>
+<td>Playwright <code>APIRequestContext</code></td>
+<td>Covers what Postman would do (administrator approval, direct bypass requests, token replay) in the same runner, report and CI job. A separate Postman collection would have duplicated these tests.</td>
+</tr>
+<tr>
+<td>Database oracle</td>
+<td><code>pg</code> (node-postgres)</td>
+<td>Lets the tests check persistence independently of the UI, which is how they detect writes that are silently lost or that should never have happened.</td>
+</tr>
+<tr>
+<td>Application runtime</td>
+<td>Python 3.12 venv + <code>uv</code>, PostgreSQL 16</td>
+<td>The Langflow release is pinned through PyPI, and a real database server is used rather than embedded SQLite.</td>
+</tr>
+</tbody></table>
+<p><strong>No AI agents or agentic testing frameworks are used to run or generate tests at run time.</strong> All tests are deterministic Playwright scripts. (Langflow itself is a tool for <em>building</em> AI workflows. The flow under test uses only non-AI components.)</p>
+<hr>
+<h2>4. Test environment and browser compatibility</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OS</td>
+<td>Ubuntu 24.04.3 LTS on WSL2 (kernel 6.6.87.2)</td>
+</tr>
+<tr>
+<td>Langflow</td>
+<td>1.13.4 (PyPI), Python 3.12.3</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>16.15</td>
+</tr>
+<tr>
+<td>Node.js / Playwright</td>
+<td>22.21.1 / 1.65.1</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td>159.0.8154.6 (Playwright build 1255), &quot;Desktop Chrome&quot; profile</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>159.0 (Playwright build 1572), &quot;Desktop Firefox&quot; profile</td>
+</tr>
+<tr>
+<td>WebKit</td>
+<td>Playwright build 2388. <strong>Opt-in</strong> (<code>INCLUDE_WEBKIT=1</code>): it needs OS libraries (<code>sudo npx playwright install-deps webkit</code>) that require administrator rights on the test machine.</td>
+</tr>
+</tbody></table>
+<p>Test-environment configuration (<code>app/langflow.env</code>): <code>AUTO_LOGIN=false</code>, <code>NEW_USER_IS_ACTIVE=false</code>, <code>ENABLE_SIGNUP=true</code>, PostgreSQL URL, a generated Fernet-compatible <code>SECRET_KEY</code>, and <strong><code>RATE_LIMIT_PER_MINUTE=1000</code></strong>. The default of 5 login attempts per minute per IP would throttle a suite that logs in roughly 100 times from 127.0.0.1. This is a deliberate deviation for the test environment.</p>
+<p><strong>Compatibility result.</strong> All 64 test cases produced the <strong>same verdict in Chromium and Firefox</strong>. No browser-specific defect was found, and no test was flaky (0 retries are configured).</p>
+<hr>
+<h2>5. Test design</h2>
+<ul>
+<li><strong>Isolation.</strong> Each test registers and approves a fresh user with a unique name, so tests are independent, can run in parallel (2 workers) and can be repeated against the same database without a reset.</li>
+<li><strong>Locators.</strong> Accessible roles and labels (<code>getByRole(&#39;textbox&#39;, {name: &#39;Username *&#39;})</code>), plus Langflow&#39;s stable <code>data-testid</code>s on the canvas.</li>
+<li><strong>Oracle.</strong> Each test asserts on the UI <em>and</em> the database. <code>expect.poll</code> waits for asynchronous auto-save.</li>
+<li><strong>Defect-guarding tests.</strong> Tests assert the <strong>correct</strong> behaviour. When the application is wrong, the test fails and carries a <code>bug</code> annotation linking it to the bug report in §7.</li>
+</ul>
+<h3>5.1 Test case list</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Area / technique</th>
+<th>Test case</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TC-AUTH-01</td>
+<td>Registration</td>
+<td>Sign up a new user through the UI</td>
+<td>Redirect to login with success toast; <code>user</code> row with <code>is_active=false</code>, bcrypt hash</td>
+</tr>
+<tr>
+<td>TC-AUTH-02</td>
+<td>Authentication</td>
+<td>Unapproved user tries to log in</td>
+<td>&quot;Waiting for approval&quot;, stays on /login, <code>last_login_at</code> null</td>
+</tr>
+<tr>
+<td>TC-AUTH-03</td>
+<td>Authentication</td>
+<td>Administrator approves, user logs in</td>
+<td>Login succeeds, <code>last_login_at</code> set</td>
+</tr>
+<tr>
+<td>TC-AUTH-04</td>
+<td>Authentication</td>
+<td>Logout</td>
+<td>Auth cookies removed, /flows redirects to /login</td>
+</tr>
+<tr>
+<td>TC-AUTH-05</td>
+<td>Negative</td>
+<td>Wrong password</td>
+<td>&quot;Incorrect username or password&quot;</td>
+</tr>
+<tr>
+<td>TC-AUTH-06</td>
+<td>Negative / security</td>
+<td>Unknown username</td>
+<td>Same generic message (no enumeration)</td>
+</tr>
+<tr>
+<td>TC-AUTH-07</td>
+<td>Negative</td>
+<td>Duplicate username at sign-up</td>
+<td>Inline &quot;unavailable&quot; error, still one DB row</td>
+</tr>
+<tr>
+<td>TC-AUTH-08</td>
+<td>Session</td>
+<td>Reload while logged in</td>
+<td>Still authenticated</td>
+</tr>
+<tr>
+<td>TC-VAL-01</td>
+<td>Form validation</td>
+<td>Submit empty sign-up form</td>
+<td>3 required-field errors, <code>aria-invalid</code>, <strong>no request sent</strong></td>
+</tr>
+<tr>
+<td>TC-VAL-02</td>
+<td>Form validation</td>
+<td>Password confirmation mismatch</td>
+<td>Mismatch error, no request, no row</td>
+</tr>
+<tr>
+<td>TC-VAL-03</td>
+<td>Form validation (edge)</td>
+<td>Whitespace-only username</td>
+<td>Blocked client side</td>
+</tr>
+<tr>
+<td>TC-VAL-04</td>
+<td>Form validation</td>
+<td>Submit empty login form</td>
+<td>Required errors, no request</td>
+</tr>
+<tr>
+<td>TC-VAL-05</td>
+<td>Edge</td>
+<td>Username and password padded with spaces</td>
+<td>Trimmed consistently by sign-up and login</td>
+</tr>
+<tr>
+<td>TC-VAL-06</td>
+<td>Form validation</td>
+<td>Flow Details with empty name</td>
+<td>Cannot be saved, DB unchanged</td>
+</tr>
+<tr>
+<td>TC-VAL-07</td>
+<td>Form validation</td>
+<td>Create Variable without name or value</td>
+<td>Save disabled</td>
+</tr>
+<tr>
+<td>TC-VAL-08</td>
+<td>Edge</td>
+<td>Create a variable with an existing name</td>
+<td>Existing variable updated, no duplicate row (see OBS-01)</td>
+</tr>
+<tr>
+<td>TC-VAL-09</td>
+<td>Security / edge</td>
+<td>HTML or script in a flow name</td>
+<td>Rendered as text, no script runs</td>
+</tr>
+<tr>
+<td>TC-VAL-10</td>
+<td>Form validation</td>
+<td>Rename project to &quot;!!!&quot;</td>
+<td>Rejected, DB keeps old name</td>
+</tr>
+<tr>
+<td>TC-FLOW-01</td>
+<td>CRUD</td>
+<td>Create blank flow from UI</td>
+<td><code>flow</code> row owned by the user</td>
+</tr>
+<tr>
+<td>TC-FLOW-02</td>
+<td>CRUD</td>
+<td>Add Chat Input to the canvas</td>
+<td>Node auto-saved into <code>flow.data.nodes</code></td>
+</tr>
+<tr>
+<td>TC-FLOW-03</td>
+<td>CRUD</td>
+<td>Rename flow and edit description</td>
+<td>DB name and description updated, list refreshed</td>
+</tr>
+<tr>
+<td>TC-FLOW-04</td>
+<td>CRUD</td>
+<td>Duplicate flow</td>
+<td>Second row &quot;name (1)&quot;</td>
+</tr>
+<tr>
+<td>TC-FLOW-05</td>
+<td>CRUD</td>
+<td>Delete flow</td>
+<td>Row removed, other flows untouched</td>
+</tr>
+<tr>
+<td>TC-FLOW-06</td>
+<td>CRUD</td>
+<td>Search flows</td>
+<td>List filtered</td>
+</tr>
+<tr>
+<td>TC-PROJ-01</td>
+<td>CRUD</td>
+<td>Create and rename a project</td>
+<td><code>folder</code> row created and renamed</td>
+</tr>
+<tr>
+<td>TC-VAR-01</td>
+<td>CRUD / security</td>
+<td>Create Credential variable</td>
+<td>Masked in UI, <strong>encrypted at rest</strong></td>
+</tr>
+<tr>
+<td>TC-VAR-02</td>
+<td>CRUD</td>
+<td>Create Generic variable</td>
+<td>Row with type Generic</td>
+</tr>
+<tr>
+<td>TC-VAR-03</td>
+<td>CRUD</td>
+<td>Edit variable value</td>
+<td>DB value changes</td>
+</tr>
+<tr>
+<td>TC-VAR-04</td>
+<td>CRUD</td>
+<td>Delete variable</td>
+<td>Row removed</td>
+</tr>
+<tr>
+<td>TC-KEY-01</td>
+<td>CRUD / security</td>
+<td>Generate API key</td>
+<td>Shown once (<code>sk-…</code>), not stored in plain text, authenticates <code>x-api-key</code> calls</td>
+</tr>
+<tr>
+<td>TC-KEY-02</td>
+<td>CRUD / security</td>
+<td>Delete API key</td>
+<td>Row removed, key no longer authenticates</td>
+</tr>
+<tr>
+<td>TC-E2E-01</td>
+<td><strong>Critical workflow</strong></td>
+<td>Register → approve → login → create flow → add and connect Chat Input/Output → run in Playground → messages in <code>message</code> table → rename → logout → deep link redirects to login</td>
+<td>Every step succeeds and is confirmed in the DB</td>
+</tr>
+<tr>
+<td>TC-BYP-01</td>
+<td>Bypass (value)</td>
+<td>Valid sign-up form, password rewritten to <code>&quot;&quot;</code> in flight</td>
+<td>Server rejects (4xx), no account</td>
+</tr>
+<tr>
+<td>TC-BYP-02</td>
+<td>Bypass (value)</td>
+<td>Whitespace-only username sent directly to API</td>
+<td>Server rejects</td>
+</tr>
+<tr>
+<td>TC-BYP-03</td>
+<td>Bypass (value)</td>
+<td>500-character username</td>
+<td>Server rejects</td>
+</tr>
+<tr>
+<td>TC-BYP-04</td>
+<td>Bypass (value)</td>
+<td>Flow Details save rewritten to name <code>&quot;   &quot;</code></td>
+<td>Server rejects, name not blank</td>
+</tr>
+<tr>
+<td>TC-BYP-05</td>
+<td>Bypass (value)</td>
+<td>Project name &quot;!!!&quot; via API</td>
+<td>422</td>
+</tr>
+<tr>
+<td>TC-BYP-06</td>
+<td>Bypass (value)</td>
+<td>Variable with empty name or value via API</td>
+<td>400</td>
+</tr>
+<tr>
+<td>TC-BYP-07</td>
+<td>Bypass (parameter)</td>
+<td>Sign-up with injected <code>is_superuser</code>/<code>is_active</code></td>
+<td>Ignored: user is inactive and not a superuser</td>
+</tr>
+<tr>
+<td>TC-BYP-08</td>
+<td>Bypass (parameter)</td>
+<td>Create flow with another user&#39;s <code>user_id</code></td>
+<td>Flow owned by the caller</td>
+</tr>
+<tr>
+<td>TC-BYP-09</td>
+<td>Bypass (control flow)</td>
+<td>Read, patch or delete another user&#39;s flow (IDOR)</td>
+<td>404, DB unchanged, not listed</td>
+</tr>
+<tr>
+<td>TC-BYP-10</td>
+<td>Bypass (control flow)</td>
+<td>Deep link to another user&#39;s flow in the browser</td>
+<td>Flow not revealed</td>
+</tr>
+<tr>
+<td>TC-BYP-11</td>
+<td>Unauthorised access</td>
+<td>Normal user calls administrator endpoints</td>
+<td>403, no privilege change</td>
+</tr>
+<tr>
+<td>TC-BYP-12</td>
+<td>Unauthorised access</td>
+<td>Anonymous calls to protected endpoints</td>
+<td>401/403</td>
+</tr>
+<tr>
+<td>TC-SESS-01</td>
+<td>Session data</td>
+<td>No session, protected routes</td>
+<td>Redirect to /login</td>
+</tr>
+<tr>
+<td>TC-SESS-02</td>
+<td>Session data</td>
+<td>Cookie flags</td>
+<td>Refresh cookie HttpOnly, not SameSite=None, invisible to <code>document.cookie</code></td>
+</tr>
+<tr>
+<td>TC-SESS-03</td>
+<td>Session data</td>
+<td>Corrupted access token, no refresh token</td>
+<td>Forced re-login</td>
+</tr>
+<tr>
+<td>TC-SESS-04</td>
+<td>Session data</td>
+<td>Access cookie expired, refresh cookie valid, then reload</td>
+<td>Session renewed from refresh token</td>
+</tr>
+<tr>
+<td>TC-SESS-04b</td>
+<td>Session data</td>
+<td>Corrupted access token, valid refresh token</td>
+<td>Silent refresh or clean redirect, never a half-rendered app</td>
+</tr>
+<tr>
+<td>TC-SESS-05</td>
+<td>Session data</td>
+<td>Forged JWT (<code>alg=none</code>, tampered payload)</td>
+<td>401</td>
+</tr>
+<tr>
+<td>TC-SESS-06</td>
+<td>Session data</td>
+<td>Expired JWT</td>
+<td>401</td>
+</tr>
+<tr>
+<td>TC-SESS-07</td>
+<td>Session data</td>
+<td>Replay access token after logout</td>
+<td>401</td>
+</tr>
+<tr>
+<td>TC-SESS-08</td>
+<td>Session data</td>
+<td>Replay refresh token after logout</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>TC-SESS-09</td>
+<td>Session data</td>
+<td>Administrator deactivates a logged-in user</td>
+<td>API returns 401 at once, UI stops showing data</td>
+</tr>
+<tr>
+<td>TC-SESS-10</td>
+<td>Session data</td>
+<td>Two users in separate browser contexts</td>
+<td>Each sees only their own data</td>
+</tr>
+<tr>
+<td>TC-NET-01</td>
+<td>Network failure</td>
+<td>Login request dropped, then retry</td>
+<td>Error shown, retry logs in</td>
+</tr>
+<tr>
+<td>TC-NET-02</td>
+<td>Network failure</td>
+<td>Sign-up returns 500</td>
+<td>Error shown, no redirect, no row</td>
+</tr>
+<tr>
+<td>TC-NET-03</td>
+<td>Network failure</td>
+<td>Flow rename request dropped</td>
+<td>Error toast after retries, DB unchanged</td>
+</tr>
+<tr>
+<td>TC-NET-03b</td>
+<td>Network failure</td>
+<td>Rename while offline, then back online</td>
+<td>Nothing written offline; change applied once online</td>
+</tr>
+<tr>
+<td>TC-NET-04</td>
+<td>Network failure</td>
+<td>4 s latency on list APIs</td>
+<td>List renders, no error</td>
+</tr>
+<tr>
+<td>TC-NET-05</td>
+<td>Network failure</td>
+<td>Variable save returns 503</td>
+<td>Error, no phantom row, nothing in DB</td>
+</tr>
+<tr>
+<td>TC-NET-06</td>
+<td>Network failure</td>
+<td>API key request aborted</td>
+<td>Inline &quot;Network Error&quot;, no key shown, nothing in DB</td>
+</tr>
+<tr>
+<td>TC-NET-07</td>
+<td>Network failure</td>
+<td>Backend unreachable</td>
+<td>User-facing message, not a blank page</td>
+</tr>
+<tr>
+<td>TC-NET-08</td>
+<td>Network failure</td>
+<td>Flow delete returns 500</td>
+<td>Error, flow still listed and in DB</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Test execution summary</h2>
+<p>Run started 2026-11-29T12:09:33.741Z, wall clock 361 s.</p>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Total</th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Pass rate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>chromium</td>
+<td>64</td>
+<td>58</td>
+<td>6</td>
+<td>90.6%</td>
+</tr>
+<tr>
+<td>firefox</td>
+<td>64</td>
+<td>58</td>
+<td>6</td>
+<td>90.6%</td>
+</tr>
+<tr>
+<td><strong>All</strong></td>
+<td><strong>128</strong></td>
+<td><strong>116</strong></td>
+<td><strong>12</strong></td>
+<td><strong>90.6%</strong></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>chromium (pass/total)</th>
+<th>firefox (pass/total)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01-auth.spec.ts</td>
+<td>8/8</td>
+<td>8/8</td>
+</tr>
+<tr>
+<td>02-form-validation.spec.ts</td>
+<td>10/10</td>
+<td>10/10</td>
+</tr>
+<tr>
+<td>03-flows-crud.spec.ts</td>
+<td>7/7</td>
+<td>7/7</td>
+</tr>
+<tr>
+<td>04-settings-crud.spec.ts</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>05-critical-workflow.spec.ts</td>
+<td>1/1</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td>06-bypass-testing.spec.ts</td>
+<td>8/12</td>
+<td>8/12</td>
+</tr>
+<tr>
+<td>07-session-data.spec.ts</td>
+<td>9/11</td>
+<td>9/11</td>
+</tr>
+<tr>
+<td>08-network-failures.spec.ts</td>
+<td>9/9</td>
+<td>9/9</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test case</th>
+<th>chromium</th>
+<th>firefox</th>
+<th>Bug</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TC-AUTH-01</td>
+<td>new user can sign up and an inactive DB record is created</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-02</td>
+<td>unapproved user cannot sign in</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-03</td>
+<td>admin approval then successful login updates last_login_at</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-04</td>
+<td>logout ends the session and protects private routes</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-05</td>
+<td>wrong password is rejected with a clear message</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-06</td>
+<td>unknown username is rejected with the same generic message</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-07</td>
+<td>duplicate username is rejected at sign up</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-AUTH-08</td>
+<td>login session survives a page reload</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-01</td>
+<td>empty sign-up form shows required errors and sends nothing</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-02</td>
+<td>password confirmation mismatch blocks sign-up</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-03</td>
+<td>whitespace-only username is rejected by the sign-up form</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-04</td>
+<td>empty login form shows required errors and sends nothing</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-05</td>
+<td>sign-up trims surrounding spaces consistently with login</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-06</td>
+<td>Flow Details cannot be saved with an empty name</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-07</td>
+<td>Create Variable requires name and value</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-08</td>
+<td>re-using a variable name updates it instead of creating a duplicate</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td>OBS-01: Create Variable silently overwrites an existing variable with the same name (no warning)</td>
+</tr>
+<tr>
+<td>TC-VAL-09</td>
+<td>HTML/script in a flow name is rendered as text (no XSS)</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAL-10</td>
+<td>project name without letters or digits is rejected</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-01</td>
+<td>create a blank flow from the UI persists a flow row</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-02</td>
+<td>adding a component on the canvas is saved to flow.data</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-03</td>
+<td>rename flow and edit description via Flow Details</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-04</td>
+<td>duplicate a flow creates a second DB row</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-05</td>
+<td>delete a flow removes the DB row</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-FLOW-06</td>
+<td>search filters the flow list</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-PROJ-01</td>
+<td>create and rename a project (folder)</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAR-01</td>
+<td>create a Credential variable: stored encrypted, masked in UI</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAR-02</td>
+<td>create a Generic variable</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAR-03</td>
+<td>edit a variable value updates the DB</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-VAR-04</td>
+<td>delete a variable removes the DB row</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-KEY-01</td>
+<td>generate an API key that authenticates API calls</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-KEY-02</td>
+<td>deleting an API key revokes it</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-E2E-01</td>
+<td>register, build, run and persist a chat flow</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-01</td>
+<td>empty password injected into a valid sign-up request is rejected</td>
+<td><span class="fail">FAIL</span></td>
+<td><span class="fail">FAIL</span></td>
+<td>BUG-01: Server accepts sign-up with an empty password</td>
+</tr>
+<tr>
+<td>TC-BYP-02</td>
+<td>whitespace-only username sent directly to the API is rejected</td>
+<td><span class="fail">FAIL</span></td>
+<td><span class="fail">FAIL</span></td>
+<td>BUG-02: Server accepts a whitespace-only username (UI blocks it)</td>
+</tr>
+<tr>
+<td>TC-BYP-03</td>
+<td>oversized username (500 chars) is rejected</td>
+<td><span class="fail">FAIL</span></td>
+<td><span class="fail">FAIL</span></td>
+<td>BUG-03: No maximum length on username</td>
+</tr>
+<tr>
+<td>TC-BYP-04</td>
+<td>empty flow name injected into the Flow Details save is rejected</td>
+<td><span class="fail">FAIL</span></td>
+<td><span class="fail">FAIL</span></td>
+<td>BUG-04: Server accepts empty / blank flow names (UI disables Save)</td>
+</tr>
+<tr>
+<td>TC-BYP-05</td>
+<td>project name without letters/digits is rejected by the server</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-06</td>
+<td>variable with empty name or value is rejected by the server</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-07</td>
+<td>sign-up ignores injected is_superuser / is_active</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-08</td>
+<td>creating a flow with someone else&#39;s user_id assigns it to the caller</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-09</td>
+<td>another user&#39;s flow cannot be read, modified or deleted (IDOR)</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-10</td>
+<td>opening another user&#39;s flow URL in the browser does not reveal it</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-11</td>
+<td>regular user cannot call administrator endpoints</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-BYP-12</td>
+<td>anonymous requests to protected endpoints are refused</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-01</td>
+<td>protected pages redirect to login without a session</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-02</td>
+<td>auth cookies are HttpOnly and not readable by page scripts</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-03</td>
+<td>corrupted access token and no refresh token forces re-login</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-04</td>
+<td>expired access cookie is renewed from the refresh token on reload</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td>BUG-07: Session is not restored from a valid refresh token when the access cookie has expired</td>
+</tr>
+<tr>
+<td>TC-SESS-05</td>
+<td>forged JWTs (alg=none / wrong signature) are rejected</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-06</td>
+<td>expired access token is rejected</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-07</td>
+<td>access token is no longer accepted after logout</td>
+<td><span class="fail">FAIL</span></td>
+<td><span class="fail">FAIL</span></td>
+<td>BUG-05: Access token stays valid after logout (only the refresh token is revoked)</td>
+</tr>
+<tr>
+<td>TC-SESS-08</td>
+<td>refresh token is revoked on logout</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-09</td>
+<td>deactivating a user ends their live session</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-SESS-10</td>
+<td>two users in separate browser contexts see only their own data</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-01</td>
+<td>login request dropped: error shown, retry succeeds</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-02</td>
+<td>sign-up hits a 500: error shown, no redirect, no account</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-03</td>
+<td>flow rename whose request is dropped reports an error</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-04</td>
+<td>slow API (4 s latency) still renders the flow list</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-05</td>
+<td>variable save gets 503: error shown, no phantom row, nothing in DB</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-06</td>
+<td>API key generation aborted: no key shown, error reported</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-07</td>
+<td>backend unreachable: the app tells the user instead of a blank page</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>TC-NET-08</td>
+<td>flow deletion fails: the flow stays listed and in the DB</td>
+<td class="pass">PASS</td>
+<td class="pass">PASS</td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Interpretation.</strong> Every failing execution is caused by a confirmed product defect (BUG-01 to BUG-05 and BUG-07 below). There are no false failures. The failing cases are concentrated in <strong>bypass testing</strong> (server-side input validation) and <strong>session-data testing</strong> (token lifecycle). This is the expected shape: those two techniques exist to find exactly what UI-driven tests cannot.</p>
+<p>Artefacts per run are in <code>e2e/reports/</code>: an HTML report with traces, screenshots and video of every failure (<code>reports/html/index.html</code>), <code>results.json</code>, <code>junit.xml</code> and <code>summary.md</code>.</p>
+<hr>
+<h2>7. Bug reports</h2>
+<p>Severity scale: <strong>High</strong> = security or data loss, <strong>Medium</strong> = integrity or functional defect with a workaround, <strong>Low</strong> = cosmetic or UX. Source references are to tag <code>v1.13.4</code>.</p>
+<h3>BUG-01: Server accepts sign-up with an empty password (Medium)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-BYP-01 (in-flight request rewrite). Fails in Chromium and Firefox.</li>
+<li><strong>Steps:</strong> Fill the Sign Up form validly. Rewrite the <code>POST /api/v1/users/</code> body so that <code>password</code> is <code>&quot;&quot;</code> (or call the API directly with <code>{&quot;username&quot;:&quot;x&quot;,&quot;password&quot;:&quot;&quot;}</code>).</li>
+<li><strong>Expected:</strong> 422 or 400. <strong>Actual:</strong> <code>201 Created</code>, and a <code>user</code> row with the hash of an empty string.</li>
+<li><strong>Impact:</strong> The login form requires a password (it returns 422 for an empty one), so the account can never be used. Anyone can create unusable accounts in bulk and squat on usernames. Server-side validation is inconsistent with the UI.</li>
+<li><strong>Root cause:</strong> <code>UserCreate</code> in <code>src/backend/base/langflow/services/database/models/user/model.py:126</code> declares <code>password: str = Field()</code> with no constraints.</li>
+<li><strong>Suggested fix:</strong> <code>Field(min_length=…)</code> plus a strip-and-non-empty validator (similar to <code>validate_project_name</code> in <code>models/folder/model.py:20</code>).</li>
+</ul>
+<h3>BUG-02: Server accepts a whitespace-only username (Medium)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-BYP-02. The UI blocks this (TC-VAL-03 passes) but the API does not.</li>
+<li><strong>Steps:</strong> <code>POST /api/v1/users/ {&quot;username&quot;:&quot;   &quot;,&quot;password&quot;:&quot;Valid@1234&quot;}</code>. <strong>Expected:</strong> 4xx. <strong>Actual:</strong> 201.</li>
+<li><strong>Impact:</strong> Invisible or blank usernames appear in the administrator&#39;s user list, and different numbers of spaces are distinct users that cannot be told apart.</li>
+<li><strong>Root cause and fix:</strong> Same model, <code>username: str = Field()</code>. Strip the value, require at least one visible character, and add a character allow-list.</li>
+</ul>
+<h3>BUG-03: No maximum length for usernames (Low)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-BYP-03. <strong>Steps:</strong> Sign up with a 500-character username. <strong>Expected:</strong> 4xx. <strong>Actual:</strong> 201.</li>
+<li><strong>Impact:</strong> Unbounded strings reach the database, admin tables and JWT <code>sub</code> lookups, which breaks layouts and opens a minor abuse vector. <strong>Fix:</strong> <code>max_length</code> on <code>UserCreate.username</code>.</li>
+</ul>
+<h3>BUG-04: Server accepts empty or blank flow names (Medium)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-BYP-04 (Flow Details save rewritten in flight). The UI&#39;s own guard passes (TC-VAL-06).</li>
+<li><strong>Steps:</strong> <code>PATCH /api/v1/flows/{id} {&quot;name&quot;:&quot;   &quot;}</code> (also <code>POST /flows/</code> with <code>name:&quot;&quot;</code>). <strong>Expected:</strong> 422, as projects already do. <strong>Actual:</strong> 200 or 201, and the name is stored blank.</li>
+<li><strong>Impact:</strong> The flow appears in the list with no title, can&#39;t be found by search, and is easy to delete by mistake. Projects reject the same input (TC-BYP-05), so validation is inconsistent across resources.</li>
+<li><strong>Root cause:</strong> <code>FlowBase.name: str = Field(index=True)</code> (<code>models/flow/model.py:85</code>) and <code>FlowUpdate.name</code> (<code>:358</code>) have no validator.</li>
+</ul>
+<h3>BUG-05: Access token stays valid after logout (Medium, security)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-SESS-07.</li>
+<li><strong>Steps:</strong> Log in, copy <code>access_token_lf</code>, log out, then call <code>GET /api/v1/users/whoami</code> with <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li><strong>Expected:</strong> 401. <strong>Actual:</strong> 200, for up to 1 h (the token lifetime).</li>
+<li><strong>Impact:</strong> A stolen or cached access token survives the user&#39;s logout. Logout revokes only the refresh token (<code>api/v1/login.py:263</code>). TC-SESS-08 confirms that the refresh token <em>is</em> revoked.</li>
+<li><strong>Suggested fix:</strong> Bump the existing <code>user.session_version</code> claim on logout and check it in <code>get_current_user</code>, or keep a short-lived deny-list of <code>jti</code> values.</li>
+</ul>
+<h3>BUG-07: Session is not restored from a valid refresh token when the access cookie has expired (Medium)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-SESS-04.</li>
+<li><strong>Steps:</strong> Log in. Remove <code>access_token_lf</code> but keep <code>refresh_token_lf</code>; this is what the browser does once the 1-hour cookie expires. Open any protected page.</li>
+<li><strong>Expected:</strong> The app calls <code>/refresh</code> and continues. <strong>Actual:</strong> It redirects to <code>/login</code>.</li>
+<li><strong>Root cause:</strong> On load, the frontend asks <code>GET /api/v1/session</code>, which returns <code>200 {authenticated:false}</code> for a missing or invalid access token (<code>api/v1/login.py:224</code>). That is not a 401, so the axios refresh-and-retry interceptor never runs. <code>ProtectedRoute</code> only starts its refresh timer when <code>isAuthenticated</code> is already true (<code>frontend/src/components/authorization/authGuard/index.tsx:44</code>).</li>
+<li><strong>Impact:</strong> The 7-day refresh token is effectively a 1-hour session for anyone who closes the tab: users are logged out far more often than the configuration intends.</li>
+<li><strong>Suggested fix:</strong> When <code>/session</code> reports unauthenticated and a refresh cookie may exist, attempt <code>/refresh</code> once before redirecting.</li>
+</ul>
+<h3>BUG-06: A non-base64 <code>LANGFLOW_SECRET_KEY</code> makes every credential write fail with HTTP 500 (Low, configuration robustness)</h3>
+<ul>
+<li><strong>Found by:</strong> Exploratory testing while setting up the environment (manual, reproducible).</li>
+<li><strong>Steps:</strong> Start Langflow with <code>LANGFLOW_SECRET_KEY</code> set to any string of 32 or more characters that is not url-safe base64 of 32 bytes (for example a readable passphrase). Create a global variable or API key.</li>
+<li><strong>Expected:</strong> The key is rejected or derived at startup. <strong>Actual:</strong> Startup succeeds; later, <code>POST /api/v1/variables/</code> returns <code>500 {&quot;detail&quot;:&quot;Fernet key must be 32 url-safe base64-encoded bytes.&quot;}</code>.</li>
+<li><strong>Root cause:</strong> <code>ensure_fernet_key</code> (<code>services/auth/utils.py:461</code>) hashes keys shorter than 32 characters but uses longer keys verbatim. No settings validator checks the result.</li>
+<li><strong>Fix:</strong> Validate at startup, or always derive the key with SHA-256 (keeping the legacy key only for decryption).</li>
+</ul>
+<h3>OBS-01: &quot;Create Variable&quot; silently overwrites an existing variable with the same name (Low, UX)</h3>
+<ul>
+<li><strong>Found by:</strong> TC-VAL-08 (passes; the behaviour is intentional).</li>
+<li>The frontend upserts by name (<code>useGlobalVariableUpsert</code>), so creating <code>OPENAI_API_KEY</code> a second time <strong>replaces the stored credential without warning</strong>. The API itself returns <code>400 Variable name already exists</code>. A confirmation dialog would prevent accidental loss of a credential.</li>
+</ul>
+<h3>Bug summary</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Severity</th>
+<th>Technique</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BUG-01</td>
+<td>Empty password accepted at sign-up</td>
+<td>Medium</td>
+<td>Bypass (value)</td>
+<td>TC-BYP-01</td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td>Whitespace-only username accepted</td>
+<td>Medium</td>
+<td>Bypass (value)</td>
+<td>TC-BYP-02</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td>No username length limit</td>
+<td>Low</td>
+<td>Bypass (value)</td>
+<td>TC-BYP-03</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td>Blank flow names accepted</td>
+<td>Medium</td>
+<td>Bypass (value)</td>
+<td>TC-BYP-04</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td>Access token valid after logout</td>
+<td>Medium</td>
+<td>Session data</td>
+<td>TC-SESS-07</td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td>Bad SECRET_KEY causes HTTP 500 at runtime</td>
+<td>Low</td>
+<td>Exploratory</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>BUG-07</td>
+<td>Refresh token not used on page load</td>
+<td>Medium</td>
+<td>Session data</td>
+<td>TC-SESS-04</td>
+</tr>
+<tr>
+<td>OBS-01</td>
+<td>Silent overwrite of a variable</td>
+<td>Low</td>
+<td>Form validation / edge</td>
+<td>TC-VAL-08</td>
+</tr>
+</tbody></table>
+<p><strong>Verified as correct</strong> (security properties that held): passwords are hashed with bcrypt; credentials are encrypted and API keys hashed at rest; there is no username enumeration; mass assignment is ignored; ownership cannot be spoofed; there is no IDOR on flows; administrator endpoints are protected; forged, <code>alg=none</code> and expired JWTs are rejected; the refresh token is revoked on logout; deactivation takes effect immediately; cookies are HttpOnly; flow names are rendered without XSS; and network faults never left partial or phantom records.</p>
+<hr>
+<h2>8. Repository and reproduction</h2>
+<p>Repository: <strong>[REPOSITORY-URL]</strong></p>
+<pre><code>STproject/
+├── langflow/          git submodule: application source, pinned to tag v1.13.4
+├── app/               setup.sh, start-langflow.sh, reset-db.sh, langflow.env.example, requirements.txt
+├── e2e/               Playwright project
+│   ├── tests/         01-auth … 08-network-failures (*.spec.ts)
+│   ├── utils/         api.ts, db.ts, ui.ts (page helpers)
+│   ├── fixtures.ts    admin / fresh user / db fixtures
+│   ├── scripts/       summarize.mjs, build-report.mjs
+│   └── reports/       generated: html/, results.json, junit.xml, summary.md
+└── docs/              report.md, architecture.svg, report.pdf
+</code></pre>
+<pre><code class="language-bash">git clone --recurse-submodules [REPOSITORY-URL] &amp;&amp; cd STproject
+app/setup.sh                       # venv + Langflow 1.13.4, Postgres role/db, env file
+cd e2e &amp;&amp; npm ci &amp;&amp; npx playwright install chromium firefox
+cp .env.example .env
+npm test                           # starts Langflow automatically if it is not running
+npm run summary                    # reports/summary.md
+npm run report                     # opens the HTML report
+INCLUDE_WEBKIT=1 npm test          # after: sudo npx playwright install-deps webkit
+</code></pre>
+<hr>
+<h2>9. Licensing and contribution plan</h2>
+<ul>
+<li><strong>Langflow</strong> is MIT-licensed: use, modification and redistribution are allowed, including for academic work, provided the copyright notice is kept. No CLA is required. Pull requests target the current <code>release-X.Y.Z</code> branch and use conventional-commit titles.</li>
+<li><strong>This test suite</strong> is released under the MIT License (<code>LICENSE</code>).</li>
+<li><strong>Upstream contribution candidates</strong> (search the issue tracker for duplicates first):<ol>
+<li>BUG-01, BUG-02, BUG-03: add constraints to <code>UserCreate</code>, with backend unit tests. This is a small, self-contained first PR.</li>
+<li>BUG-04: add a flow-name validator mirroring <code>validate_project_name</code>.</li>
+<li>BUG-07: try <code>/refresh</code> before redirecting to login, with a Playwright regression test in Langflow&#39;s own suite (<code>src/frontend/tests</code>).</li>
+<li>BUG-05 and BUG-06: open issues first, because both involve design decisions (token revocation strategy, key derivation compatibility).</li>
+</ol>
+</li>
+</ul>
+</body></html>

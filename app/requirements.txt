@@ -1,0 +1,3 @@
+# Application under test (pinned to the version the suite was written against)
+langflow==1.13.4
+psycopg[binary]

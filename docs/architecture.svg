@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .zone { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 4; }
+    .title { font-weight: 700; font-size: 14px; fill: #0f172a; }
+    .zoneTitle { font-weight: 700; font-size: 12px; fill: #475569; letter-spacing: .05em; }
+    .small { font-size: 11.5px; fill: #334155; }
+    .edge { stroke: #334155; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .fault { stroke: #b91c1c; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrowRed); }
+    .label { font-size: 11px; fill: #334155; }
+    .faultLabel { font-size: 11px; fill: #b91c1c; }
+  </style>
+
+  <!-- ===== Test harness ===== -->
+  <rect class="zone" x="15" y="15" width="290" height="560" rx="12"/>
+  <text class="zoneTitle" x="30" y="38">TEST HARNESS (Node.js 22)</text>
+
+  <rect class="box" x="30" y="55" width="260" height="110" rx="8"/>
+  <text class="title" x="45" y="78">Playwright Test runner</text>
+  <text class="small" x="45" y="98">8 spec files, 64 test cases</text>
+  <text class="small" x="45" y="115">fixtures: admin, fresh user, db</text>
+  <text class="small" x="45" y="132">reporters: list, HTML, JSON, JUnit</text>
+  <text class="small" x="45" y="149">projects: chromium, firefox, webkit*</text>
+
+  <rect class="box" x="30" y="190" width="260" height="80" rx="8"/>
+  <text class="title" x="45" y="213">page.route / setOffline</text>
+  <text class="small" x="45" y="233">fault injection: abort, 5xx, latency,</text>
+  <text class="small" x="45" y="250">in-flight request rewriting (bypass)</text>
+
+  <rect class="box" x="30" y="295" width="260" height="80" rx="8"/>
+  <text class="title" x="45" y="318">APIRequestContext</text>
+  <text class="small" x="45" y="338">admin approval, direct bypass calls,</text>
+  <text class="small" x="45" y="355">token replay and forgery</text>
+
+  <rect class="box" x="30" y="400" width="260" height="95" rx="8"/>
+  <text class="title" x="45" y="423">DB oracle (node-postgres)</text>
+  <text class="small" x="45" y="443">asserts rows in user, flow, folder,</text>
+  <text class="small" x="45" y="460">variable, apikey, message after</text>
+  <text class="small" x="45" y="477">every state-changing UI step</text>
+
+  <text class="small" x="30" y="560" font-style="italic">* WebKit is opt-in (needs extra OS libraries)</text>
+
+  <!-- ===== Browser ===== -->
+  <rect class="zone" x="330" y="15" width="240" height="300" rx="12"/>
+  <text class="zoneTitle" x="345" y="38">BROWSER</text>
+  <rect class="box" x="350" y="55" width="200" height="240" rx="8"/>
+  <text class="title" x="365" y="78">Langflow web UI</text>
+  <text class="small" x="365" y="98">React 19 + TypeScript SPA</text>
+  <text class="small" x="365" y="115">Vite build, served by backend</text>
+  <text class="small" x="365" y="141">React Flow canvas</text>
+  <text class="small" x="365" y="158">Zustand stores</text>
+  <text class="small" x="365" y="175">TanStack Query + axios</text>
+  <text class="small" x="365" y="201">Session in HttpOnly cookies:</text>
+  <text class="small" x="365" y="218">access_token_lf (1 h)</text>
+  <text class="small" x="365" y="235">refresh_token_lf (7 d)</text>
+
+  <!-- ===== Server ===== -->
+  <rect class="zone" x="605" y="15" width="270" height="560" rx="12"/>
+  <text class="zoneTitle" x="620" y="38">APPLICATION SERVER :7860</text>
+
+  <rect class="box" x="620" y="55" width="240" height="70" rx="8"/>
+  <text class="title" x="635" y="78">Uvicorn / FastAPI</text>
+  <text class="small" x="635" y="98">serves the SPA's static files and</text>
+  <text class="small" x="635" y="115">the REST API (/api/v1, /api/v2)</text>
+
+  <rect class="box" x="620" y="145" width="240" height="150" rx="8"/>
+  <text class="title" x="635" y="168">API routers</text>
+  <text class="small" x="635" y="188">/login /refresh /logout /session</text>
+  <text class="small" x="635" y="205">/users (sign-up, approval)</text>
+  <text class="small" x="635" y="222">/flows /projects</text>
+  <text class="small" x="635" y="239">/variables /api_key</text>
+  <text class="small" x="635" y="256">/build (run flow, event stream)</text>
+  <text class="small" x="635" y="273">/monitor/messages</text>
+
+  <rect class="box" x="620" y="315" width="240" height="85" rx="8"/>
+  <text class="title" x="635" y="338">Services</text>
+  <text class="small" x="635" y="358">auth: JWT, bcrypt, Fernet</text>
+  <text class="small" x="635" y="375">rate limiter, variable service,</text>
+  <text class="small" x="635" y="392">authorization (casbin)</text>
+
+  <rect class="box" x="620" y="420" width="240" height="95" rx="8"/>
+  <text class="title" x="635" y="443">lfx graph engine</text>
+  <text class="small" x="635" y="463">executes a flow component by</text>
+  <text class="small" x="635" y="480">component (Chat Input to Chat</text>
+  <text class="small" x="635" y="497">Output in TC-E2E-01)</text>
+
+  <!-- ===== Database ===== -->
+  <rect class="zone" x="900" y="15" width="185" height="560" rx="12"/>
+  <text class="zoneTitle" x="915" y="38">DATABASE</text>
+  <rect class="box" x="912" y="145" width="163" height="225" rx="8"/>
+  <text class="title" x="930" y="168">PostgreSQL 16</text>
+  <text class="small" x="930" y="188">db: langflow_test</text>
+  <text class="small" x="930" y="205">SQLModel/SQLAlchemy</text>
+  <text class="small" x="930" y="222">+ Alembic migrations</text>
+  <text class="small" x="930" y="248">user, flow, folder,</text>
+  <text class="small" x="930" y="265">variable, apikey,</text>
+  <text class="small" x="930" y="282">message, transaction,</text>
+  <text class="small" x="930" y="299">refresh_token_session</text>
+  <text class="small" x="930" y="316">(60+ tables)</text>
+
+  <!-- ===== Edges ===== -->
+  <path class="edge" d="M290,110 H350"/>
+  <text class="label" x="300" y="102">drives</text>
+
+  <path class="fault" d="M290,230 H350"/>
+  <text class="faultLabel" x="296" y="222">intercept</text>
+
+  <path class="edge" d="M550,90 H620"/>
+  <text class="label" x="560" y="82">HTTP/JSON</text>
+
+  <path class="edge" d="M290,335 H588 V230 H620"/>
+  <text class="label" x="400" y="328">direct HTTP calls</text>
+
+  <path class="edge" d="M740,125 V145"/>
+  <path class="edge" d="M740,295 V315"/>
+  <path class="edge" d="M740,400 V420"/>
+
+  <path class="edge" d="M860,357 H887 V300 H915"/>
+  <text class="label" x="866" y="350">SQL</text>
+
+  <path class="edge" d="M290,450 H585 V545 H992 V370"/>
+  <text class="label" x="640" y="538">read-only SQL assertions (test oracle)</text>
+</svg>
