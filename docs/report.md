@@ -6,7 +6,7 @@
 |---|---|
 | **Team** | [NAME 1] ([ROLL-NO-1]) · [NAME 2] ([ROLL-NO-2]) |
 | **Application under test** | Langflow 1.13.4, <https://github.com/langflow-ai/langflow> (tag `v1.13.4`, commit `d4565c3`) |
-| **Test repository** | [REPOSITORY-URL] |
+| **Test repository** | https://github.com/pkelotra/ST_finalProject |
 | **Tools** | Playwright Test 1.65.1 (TypeScript), node-postgres, PostgreSQL 16 |
 | **Report date** | <!-- DATE --> |
 
@@ -249,10 +249,10 @@ Severity scale: **High** = security or data loss, **Medium** = integrity or func
 
 ## 8. Repository and reproduction
 
-Repository: **[REPOSITORY-URL]**
+Repository: **https://github.com/pkelotra/ST_finalProject**
 
 ```
-STproject/
+ST_finalProject/
 ├── langflow/          git submodule: application source, pinned to tag v1.13.4
 ├── app/               setup.sh, start-langflow.sh, reset-db.sh, langflow.env.example, requirements.txt
 ├── e2e/               Playwright project
@@ -265,7 +265,7 @@ STproject/
 ```
 
 ```bash
-git clone --recurse-submodules [REPOSITORY-URL] && cd STproject
+git clone --recurse-submodules https://github.com/pkelotra/ST_finalProject.git && cd ST_finalProject
 app/setup.sh                       # venv + Langflow 1.13.4, Postgres role/db, env file
 cd e2e && npm ci && npx playwright install chromium firefox
 cp .env.example .env

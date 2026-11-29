@@ -31,7 +31,7 @@
 </tr>
 <tr>
 <td><strong>Test repository</strong></td>
-<td>[REPOSITORY-URL]</td>
+<td><a href="https://github.com/pkelotra/ST_finalProject">https://github.com/pkelotra/ST_finalProject</a></td>
 </tr>
 <tr>
 <td><strong>Tools</strong></td>
@@ -1370,8 +1370,8 @@
 <p><strong>Verified as correct</strong> (security properties that held): passwords are hashed with bcrypt; credentials are encrypted and API keys hashed at rest; there is no username enumeration; mass assignment is ignored; ownership cannot be spoofed; there is no IDOR on flows; administrator endpoints are protected; forged, <code>alg=none</code> and expired JWTs are rejected; the refresh token is revoked on logout; deactivation takes effect immediately; cookies are HttpOnly; flow names are rendered without XSS; and network faults never left partial or phantom records.</p>
 <hr>
 <h2>8. Repository and reproduction</h2>
-<p>Repository: <strong>[REPOSITORY-URL]</strong></p>
-<pre><code>STproject/
+<p>Repository: <strong><a href="https://github.com/pkelotra/ST_finalProject">https://github.com/pkelotra/ST_finalProject</a></strong></p>
+<pre><code>ST_finalProject/
 ├── langflow/          git submodule: application source, pinned to tag v1.13.4
 ├── app/               setup.sh, start-langflow.sh, reset-db.sh, langflow.env.example, requirements.txt
 ├── e2e/               Playwright project
@@ -1382,7 +1382,7 @@
 │   └── reports/       generated: html/, results.json, junit.xml, summary.md
 └── docs/              report.md, architecture.svg, report.pdf
 </code></pre>
-<pre><code class="language-bash">git clone --recurse-submodules [REPOSITORY-URL] &amp;&amp; cd STproject
+<pre><code class="language-bash">git clone --recurse-submodules https://github.com/pkelotra/ST_finalProject.git &amp;&amp; cd ST_finalProject
 app/setup.sh                       # venv + Langflow 1.13.4, Postgres role/db, env file
 cd e2e &amp;&amp; npm ci &amp;&amp; npx playwright install chromium firefox
 cp .env.example .env

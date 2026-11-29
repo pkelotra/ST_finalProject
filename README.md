@@ -24,7 +24,7 @@ Python 3.10–3.13, Node.js 20 or later, PostgreSQL 14 or later (with a superuse
 ## Install
 
 ```bash
-git clone --recurse-submodules <this-repo-url> && cd STproject
+git clone --recurse-submodules https://github.com/pkelotra/ST_finalProject.git && cd ST_finalProject
 app/setup.sh                                   # venv + langflow==1.13.4, Postgres role/db, app/langflow.env
 cd e2e
 npm ci
