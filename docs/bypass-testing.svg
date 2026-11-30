@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="bpArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="bpArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .bpBox { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .bpLane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+    .bpLaneT { font-size: 12px; font-weight: 700; fill: #0f172a; }
+    .bpT { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .bpEdge { stroke: #334155; stroke-width: 1.4; fill: none; marker-end: url(#bpArrow); }
+    .bpTamper { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.4; }
+    .bpTamperT { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bpEdgeRed { stroke: #b91c1c; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; marker-end: url(#bpArrowRed); }
+    .bpStop { font-size: 12px; fill: #475569; font-style: italic; }
+    .bpServer { fill: #eef2ff; stroke: #1e3a8a; stroke-width: 1.6; }
+    .bpServerT { font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+    .bpOk { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.3; }
+    .bpOkT { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .bpBad { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.3; }
+    .bpBadT { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bpS { font-size: 12px; fill: #1f2937; }
+  </style>
+
+  <!-- lanes -->
+  <rect class="bpLane" x="10" y="15" width="630" height="80" rx="8"/>
+  <text class="bpLaneT" x="22" y="60">Normal UI use</text>
+  <rect class="bpLane" x="10" y="110" width="630" height="80" rx="8"/>
+  <text class="bpLaneT" x="22" y="155">In-flight rewrite</text>
+  <rect class="bpLane" x="10" y="205" width="630" height="80" rx="8"/>
+  <text class="bpLaneT" x="22" y="250">Direct API call</text>
+
+  <!-- lane 1 -->
+  <rect class="bpBox" x="165" y="30" width="180" height="50" rx="7"/>
+  <text class="bpT" x="177" y="60">Client-side validation</text>
+  <path class="bpEdge" d="M146,55 H163"/>
+  <text class="bpStop" x="365" y="60">bad input blocked, nothing sent</text>
+
+  <!-- lane 2 -->
+  <rect class="bpBox" x="165" y="125" width="180" height="50" rx="7"/>
+  <text class="bpT" x="177" y="155">Client-side validation</text>
+  <path class="bpEdge" d="M146,150 H163"/>
+  <rect class="bpTamper" x="380" y="125" width="200" height="50" rx="7"/>
+  <text class="bpTamperT" x="392" y="155">Request body rewritten</text>
+  <path class="bpEdge" d="M345,150 H378"/>
+  <path class="bpEdgeRed" d="M580,150 H668"/>
+
+  <!-- lane 3 -->
+  <rect class="bpTamper" x="165" y="220" width="415" height="50" rx="7"/>
+  <text class="bpTamperT" x="177" y="250">Request sent without the browser (no UI rules)</text>
+  <path class="bpEdge" d="M146,245 H163"/>
+  <path class="bpEdgeRed" d="M580,245 H668"/>
+
+  <!-- server -->
+  <rect class="bpServer" x="670" y="110" width="170" height="175" rx="10"/>
+  <text class="bpServerT" x="755" y="185" text-anchor="middle">Server-side</text>
+  <text class="bpServerT" x="755" y="203" text-anchor="middle">validation and</text>
+  <text class="bpServerT" x="755" y="221" text-anchor="middle">access control</text>
+
+  <!-- outcomes -->
+  <rect class="bpOk" x="870" y="80" width="220" height="70" rx="8"/>
+  <text class="bpOkT" x="882" y="108">✓ Held</text>
+  <text class="bpS" x="882" y="130">access control, ownership</text>
+
+  <rect class="bpBad" x="870" y="200" width="220" height="70" rx="8"/>
+  <text class="bpBadT" x="882" y="228">✗ Failed</text>
+  <text class="bpS" x="882" y="250">name and password checks</text>
+
+  <path class="bpEdge" d="M840,170 H855 V115 H868"/>
+  <path class="bpEdge" d="M840,225 H855 V235 H868"/>
+</svg>

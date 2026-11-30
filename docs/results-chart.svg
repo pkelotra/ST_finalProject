@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Helvetica, Arial, sans-serif">
+  <style>
+    .rcPass { fill: #16a34a; }
+    .rcFail { fill: #dc2626; }
+    .rcName { font-size: 12px; fill: #0f172a; }
+    .rcVal { font-size: 11.5px; fill: #334155; }
+    .rcValBad { font-size: 11.5px; fill: #b91c1c; font-weight: 700; }
+    .rcGrid { stroke: #e2e8f0; stroke-width: 1; }
+    .rcAxis { stroke: #94a3b8; stroke-width: 1; }
+    .rcTick { font-size: 10.5px; fill: #64748b; }
+    .rcLegend { font-size: 11.5px; fill: #334155; }
+    .rcNote { font-size: 10.5px; fill: #64748b; font-style: italic; }
+  </style>
+
+  <!-- legend -->
+  <rect class="rcPass" x="250" y="12" width="12" height="12" rx="2"/>
+  <text class="rcLegend" x="268" y="22">Passed</text>
+  <rect class="rcFail" x="330" y="12" width="12" height="12" rx="2"/>
+  <text class="rcLegend" x="348" y="22">Failed (product defect)</text>
+  <text class="rcNote" x="990" y="22" text-anchor="end">Per browser; Chromium and Firefox gave identical results</text>
+
+  <!-- grid: x0 = 250, 50 px per test, max 12 -->
+  <line class="rcGrid" x1="350" y1="40" x2="350" y2="318"/>
+  <line class="rcGrid" x1="450" y1="40" x2="450" y2="318"/>
+  <line class="rcGrid" x1="550" y1="40" x2="550" y2="318"/>
+  <line class="rcGrid" x1="650" y1="40" x2="650" y2="318"/>
+  <line class="rcGrid" x1="750" y1="40" x2="750" y2="318"/>
+  <line class="rcGrid" x1="850" y1="40" x2="850" y2="318"/>
+  <line class="rcAxis" x1="250" y1="40" x2="250" y2="318"/>
+  <line class="rcAxis" x1="250" y1="318" x2="860" y2="318"/>
+  <text class="rcTick" x="250" y="334" text-anchor="middle">0</text>
+  <text class="rcTick" x="350" y="334" text-anchor="middle">2</text>
+  <text class="rcTick" x="450" y="334" text-anchor="middle">4</text>
+  <text class="rcTick" x="550" y="334" text-anchor="middle">6</text>
+  <text class="rcTick" x="650" y="334" text-anchor="middle">8</text>
+  <text class="rcTick" x="750" y="334" text-anchor="middle">10</text>
+  <text class="rcTick" x="850" y="334" text-anchor="middle">12</text>
+  <text class="rcTick" x="555" y="352" text-anchor="middle">test cases</text>
+
+  <!-- rows: y step 34, bar height 20 -->
+  <text class="rcName" x="240" y="62" text-anchor="end">01 Authentication</text>
+  <rect class="rcPass" x="250" y="48" width="400" height="20" rx="3"/>
+  <text class="rcVal" x="660" y="62">8 / 8</text>
+
+  <text class="rcName" x="240" y="96" text-anchor="end">02 Form validation</text>
+  <rect class="rcPass" x="250" y="82" width="500" height="20" rx="3"/>
+  <text class="rcVal" x="760" y="96">10 / 10</text>
+
+  <text class="rcName" x="240" y="130" text-anchor="end">03 Flows CRUD</text>
+  <rect class="rcPass" x="250" y="116" width="350" height="20" rx="3"/>
+  <text class="rcVal" x="610" y="130">7 / 7</text>
+
+  <text class="rcName" x="240" y="164" text-anchor="end">04 Settings CRUD</text>
+  <rect class="rcPass" x="250" y="150" width="300" height="20" rx="3"/>
+  <text class="rcVal" x="560" y="164">6 / 6</text>
+
+  <text class="rcName" x="240" y="198" text-anchor="end">05 Critical workflow</text>
+  <rect class="rcPass" x="250" y="184" width="50" height="20" rx="3"/>
+  <text class="rcVal" x="310" y="198">1 / 1</text>
+
+  <text class="rcName" x="240" y="232" text-anchor="end">06 Bypass testing</text>
+  <rect class="rcPass" x="250" y="218" width="398" height="20" rx="3"/>
+  <rect class="rcFail" x="650" y="218" width="200" height="20" rx="3"/>
+  <text class="rcValBad" x="860" y="232">8 / 12 (4 failed)</text>
+
+  <text class="rcName" x="240" y="266" text-anchor="end">07 Session data</text>
+  <rect class="rcPass" x="250" y="252" width="448" height="20" rx="3"/>
+  <rect class="rcFail" x="700" y="252" width="100" height="20" rx="3"/>
+  <text class="rcValBad" x="810" y="266">9 / 11 (2 failed)</text>
+
+  <text class="rcName" x="240" y="300" text-anchor="end">08 Network failures</text>
+  <rect class="rcPass" x="250" y="286" width="450" height="20" rx="3"/>
+  <text class="rcVal" x="710" y="300">9 / 9</text>
+</svg>

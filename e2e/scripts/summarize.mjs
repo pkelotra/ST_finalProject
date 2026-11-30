@@ -12,10 +12,10 @@ function walk(suite, file) {
   for (const spec of suite.specs ?? []) {
     for (const t of spec.tests) {
       const last = t.results.at(-1) ?? {};
-      const id = (spec.title.match(/^(TC-[A-Z0-9-]+)/) ?? [])[1] ?? spec.title;
+      const id = (spec.title.match(/^(TC-[A-Za-z0-9-]+)/) ?? [])[1] ?? spec.title;
       rows.push({
         id,
-        title: spec.title.replace(/^TC-[A-Z0-9-]+\s*/, ""),
+        title: spec.title.replace(/^TC-[A-Za-z0-9-]+\s*/, ""),
         file: f,
         browser: t.projectName,
         status: last.status === "passed" ? "passed" : last.status === "skipped" ? "skipped" : "failed",
@@ -66,13 +66,29 @@ const summary = {
 };
 fs.writeFileSync(path.join(dir, "summary.json"), JSON.stringify(summary, null, 2));
 
-let md = `# Test execution summary\n\nRun started ${summary.startTime}, wall clock ${(summary.wallClockMs / 1000).toFixed(0)} s.\n\n`;
+let md = `# Test execution summary\n\n`;
 md += `| Browser | Total | Passed | Failed | Pass rate |\n|---|---|---|---|---|\n`;
 for (const [b, c] of Object.entries(perBrowser)) md += `| ${b} | ${c.total} | ${c.passed} | ${c.failed} | ${pct(c.passed, c.total)} |\n`;
 md += `| **All** | **${overall.total}** | **${overall.passed}** | **${overall.failed}** | **${pct(overall.passed, overall.total)}** |\n\n`;
 md += `| Spec | ${browsers.map((b) => `${b} (pass/total)`).join(" | ")} |\n|---|${browsers.map(() => "---").join("|")}|\n`;
 for (const [f, per] of Object.entries(perFile)) md += `| ${f} | ${browsers.map((b) => `${per[b].passed}/${per[b].total}`).join(" | ")} |\n`;
-md += `\n| ID | Test case | ${browsers.join(" | ")} | Bug |\n|---|---|${browsers.map(() => "---").join("|")}|---|\n`;
-for (const c of cases) md += `| ${c.id} | ${c.title} | ${browsers.map((b) => (c.results[b] === "passed" ? "PASS" : c.results[b] === "failed" ? "**FAIL**" : "-")).join(" | ")} | ${c.bugs.join("; ")} |\n`;
+// Per-case results, grouped by area (one table per spec file).
+const areas = {
+  "01-auth": "Authentication and registration",
+  "02-form-validation": "Form validation",
+  "03-flows-crud": "Flow management",
+  "04-settings-crud": "Projects, variables and API keys",
+  "05-critical-workflow": "Critical workflow",
+  "06-bypass-testing": "Bypass testing",
+  "07-session-data": "Session-data testing",
+  "08-network-failures": "Network failures",
+};
+md += `\n### Results per test case\n`;
+const areaOf = (f) => areas[path.basename(f).replace(/\.spec\.ts$/, "")] ?? path.basename(f);
+for (const f of files) {
+  md += `\n#### ${areaOf(f)}\n\n| ID | Test case | ${browsers.join(" | ")} | Bug |\n|---|---|${browsers.map(() => "---").join("|")}|---|\n`;
+  for (const c of cases.filter((c) => c.file === f))
+    md += `| ${c.id} | ${c.title} | ${browsers.map((b) => (c.results[b] === "passed" ? "PASS" : c.results[b] === "failed" ? "**FAIL**" : "-")).join(" | ")} | ${c.bugs.join("; ") || "-"} |\n`;
+}
 fs.writeFileSync(path.join(dir, "summary.md"), md);
 console.log(md.split("\n").slice(0, 12).join("\n"));
